@@ -1,0 +1,15 @@
+{
+  "name": "Venturi",
+  "packageName": "local.venturi",
+  "version": "0.1.0",
+  "api": 62,
+  "topbar": false,
+  "boards": ["guition-s31"],
+  "permissions": [],
+  "requires": ["psram"],
+  "author": "CelerOS",
+  "type": "Game",
+  "category": "Arcade",
+  "description": "Laboratório de voo 3D no cânion.",
+  "changelog": "Primeiro teste de voo na Guition S31."
+}

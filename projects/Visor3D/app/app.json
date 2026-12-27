@@ -1,0 +1,15 @@
+{
+  "name": "Visor 3D",
+  "packageName": "local.visor3d",
+  "version": "0.2.1",
+  "api": 62,
+  "type": "App",
+  "category": "Utility",
+  "author": "CelerOS",
+  "description": "Inspecione modelos GLB do microSD com o Celer 3D.",
+  "changelog": "Galeria com miniaturas e contagens de triângulos. Controles maiores.",
+  "boards": ["guition-s31"],
+  "requires": ["native", "psram"],
+  "permissions": ["fs"],
+  "topbar": false
+}

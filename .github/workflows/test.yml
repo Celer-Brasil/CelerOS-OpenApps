@@ -1,0 +1,26 @@
+name: Apps
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: apps
+      - uses: actions/checkout@v4
+        with:
+          repository: Celer-Brasil/CelerOS
+          ref: 2299d961ce8156484527dfa948a02ab57071b23d
+          path: CelerOS
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: git -C CelerOS submodule update --init tools/native/c3d
+      - run: python3 -m pip install -r CelerOS/tools/native/c3d/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libpng-dev
+      - run: bash apps/tools/check.sh
