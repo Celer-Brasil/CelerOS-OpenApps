@@ -15,3 +15,11 @@ g++ "${flags[@]}" -fsanitize=address,undefined -fno-sanitize-recover=all project
 build-host/venturi
 g++ "${flags[@]}" projects/Visor3D/test.cpp -lpng -o build-host/visor
 g++ "${flags[@]}" projects/Salmoura/replay.cpp -o build-host/replay
+node tools/native/freeheroes/test_loader.js
+node tools/native/faisca/test.js
+for test in touch hid pacing; do
+    node "tools/native/hypersomnia/original/${test}_test.js"
+done
+for project in studio_apps/*/ studio_games/*/; do
+    node "$sdk/tools/sdk/celer.js" studio "$PWD/$project" describe --json > /dev/null
+done

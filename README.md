@@ -2,7 +2,7 @@
 
 **English** · [Português](README.pt-BR.md)
 
-Explore [30 JavaScript apps](apps) and three 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
+Explore [36 Store packages](apps) and three 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
 
 | [Venturi](projects/Venturi) | [Salmoura](projects/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
@@ -10,6 +10,10 @@ Explore [30 JavaScript apps](apps) and three 3D projects for [CelerOS](https://g
 | Flight simulator with its own rasterizer | Adventure with animated characters and fixed cameras | Inspect GLB models on a microSD card |
 
 These are Guition S31 captures. [C3D](https://github.com/Celer-Brasil/C3D) powers Salmoura and Visor 3D. See [measurements and test conditions](https://github.com/Celer-Brasil/CelerOS/wiki/3D-Rendering).
+
+## Games and samples
+
+Open the [four Studio games](studio_games) and [sample programs](studio_apps) in Celer Studio. See the [native games guide](tools/native) for the six Guition S31 packages, build instructions and credits.
 
 ## Run on a computer
 
@@ -30,6 +34,6 @@ For the full host checks, install g++, libpng development headers and the Python
 
 Use the CelerOS Store for published apps. For a local package, run `python3 ../CelerOS/tools/celerctl.py apps install apps/Cronometro` with your board connected. Native builds under [projects](projects) use the ESP-IDF RISC-V toolchain and the experimental Guition S31 CLRN firmware profile. Use trusted code and storage only. The scripts request synchronized buffer swaps when the SDK supports SWP1. The firmware must support it too.
 
-Submit independent app changes here. Keep factory apps, board overlays and packages tied to OS native cores in CelerOS. To pin a tested revision there, update the `open_apps` submodule after the app commit is public. Store releases have their own version and changelog in `app.json`.
+Submit independent app changes here. Keep factory apps, board overlays and emulators and the native loader benchmark in CelerOS. To pin a tested revision there, update the `open_apps` submodule after the app commit is public. Store releases have their own version and changelog in `app.json`.
 
 [GPL-3.0](LICENSE) · [App development guide](https://github.com/Celer-Brasil/CelerOS/blob/main/Documentation/App_Development_Guide.md)
