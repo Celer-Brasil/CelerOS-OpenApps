@@ -13,6 +13,8 @@ As capturas são da Guition S31. Venturi, Salmoura e Visor 3D usam a [C3D](https
 
 ## Um desafio de geometria no Croqui CAD
 
+<img src="docs/croqui.png" width="640" alt="Planta com cotas vinculadas no emulador do Croqui CAD">
+
 Desenhe um triângulo com dois lados de 5 m e base de 6 m. Trave as medidas e mude a base para 8 m. A altura cai de 4 m para 3 m. Tente 10,50 m e a prévia recusa a alteração porque os lados já não se encontram. [Siga o passo a passo](apps/Croqui#teste-de-um-triângulo-com-três-medidas-travadas) ou execute `node tools/test_croqui.js "$PWD/../CelerOS"` após preparar o ambiente.
 
 ## Jogos e exemplos

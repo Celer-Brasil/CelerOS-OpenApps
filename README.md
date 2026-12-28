@@ -13,6 +13,8 @@ These are Guition S31 captures. [C3D](https://github.com/Celer-Brasil/C3D) power
 
 ## A geometry challenge in Croqui CAD
 
+<img src="docs/croqui.png" width="640" alt="Floor plan with linked dimensions in the Croqui CAD emulator">
+
 Draw a triangle with two 5 m sides and a 6 m base. Lock its dimensions and change the base to 8 m. The height falls from 4 m to 3 m. Try 10.50 m and the preview rejects the change because the two sides cannot meet. [Follow the steps](apps/Croqui#teste-de-um-triângulo-com-três-medidas-travadas) or run `node tools/test_croqui.js "$PWD/../CelerOS"` after setup.
 
 ## Games and samples
