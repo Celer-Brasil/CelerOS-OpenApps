@@ -16,7 +16,7 @@
     var box = S.fillRect, line = S.drawLine, tri = S.fillTriangle;
     var dark = 0x0864, panel = 0x10e6, dim = 0x432e, gray = 0x85ba;
     var ice = 0xe7df, cyan = 0x475f, gold = 0xfe49, red = 0xfa88;
-    var mode = 0, auto = true, paused = false, held = false;
+    var mode = core > 0 ? 1 : 0, auto = true, paused = false, held = false;
     var w, h, left, top, horizon, lens;
     var distance = 0, x = 0, y = 20, aimX = 0, aimY = 20, bank = 0;
     var cameraX = 0, cameraY = 41, hits = 0, gates = 0, flash = 0, success = false;
@@ -98,8 +98,8 @@
             shown.gates = gates;
         }
         if (shown.polys !== polys) {
-            box(751, 12, 120, 38, dark);
-            text(polys + " TRI", 811, 31, gray, 1, 5);
+            box(738, 12, 140, 38, dark);
+            text(polys + " TRI", 808, 31, gray, 1, 5);
             shown.polys = polys;
         }
         if (shown.rate !== rate) {
@@ -325,9 +325,9 @@
                 (Math.round((bank + 1) * 128) << 21) | (profile << 29);
             var result = S.nativeScreen(core, 0, Math.round(distance * 16), state, left, top, w, h);
             if (result > 0 && result !== 4294967295) {
-                polys = result & 2047;
-                flags = (result >>> 11) & 15;
-                work = ((result >>> 15) & 0x3fff) * 2;
+                polys = result & 16383;
+                flags = (result >>> 14) & 15;
+                work = ((result >>> 18) & 0x7ff) * 16;
                 simd = (result >>> 29) & 1;
                 reuse = !!(result & 0x40000000);
                 synced = !!(result >>> 31);
@@ -377,6 +377,7 @@
     }
     S.keepAwake(true);
     var start = S.millis(), last = start, windows = 0, count = 0, draw = 0, push = 0;
+    var least = 16384, most = 0;
     var previous = 0, longest = 0, late = 0, busy = 0, busiest = 0;
     while (true) {
         var touch = S.getTouch();
@@ -388,6 +389,7 @@
             start = now;
             count = draw = push = windows = 0;
             previous = longest = late = busy = busiest = 0;
+            least = 16384; most = 0;
             resetStats = false;
         }
         if (paused) {
@@ -409,6 +411,10 @@
             draw += ready - now;
             push += end - ready;
             count++;
+            // O HUD e a escrita do log nao disputam a mesma varredura.
+            if (count === 1 && windows && windows <= 6) dirty = true;
+            if (polys < least) least = polys;
+            if (polys > most) most = polys;
             busy += work;
             if (work > busiest) busiest = work;
             if (end - start >= 2000) {
@@ -418,11 +424,12 @@
                         " fps=" + fps.toFixed(1) + " draw=" + (draw / count).toFixed(1) +
                         " push=" + (push / count).toFixed(1) +
                         " gates=" + hits + "/" + gates + " via=" + profiles[profile] +
-                        " flags=" + flags + " simd=" + simd +
+                        " tris=" + least + "/" + most + " flags=" + flags + " simd=" + simd +
                         " work=" + (busy / count / 1000).toFixed(1) + "/" + (busiest / 1000).toFixed(1) +
                         " swap=" + (synced ? 1 : 0) + " reuse=" + (reuse ? 1 : 0) + " max=" + longest + " over25=" + late);
+                least = 16384; most = 0;
                 longest = late = busy = busiest = 0;
-                dirty = true;
+                if (windows > 6) dirty = true;
                 start = end;
                 count = draw = push = 0;
             }

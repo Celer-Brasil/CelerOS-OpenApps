@@ -8,7 +8,21 @@ ROOT = Path(__file__).resolve().parents[1]
 parent = ROOT.parent
 default = parent if (parent / "tools/native/build_core.py").is_file() else parent / "CelerOS"
 SDK = Path(os.environ.get("CELEROS_DIR", default)).resolve()
-C3D = Path(os.environ.get("C3D_DIR", SDK / "tools/native/c3d")).resolve()
+# O checkout independente recebe novos recursos antes do submodulo do SDK.
+vendored = SDK / "tools/native/c3d"
+sibling = SDK.parent / "C3D"
+
+
+def features(folder):
+    """Prefere a copia do SDK em caso de empate."""
+    if not (folder / "ordered.h").is_file():
+        return 0
+    api = folder / "c3d.js"
+    return 2 if api.is_file() and "visibleMask" in api.read_text() else 1
+
+
+engine = max((vendored, sibling), key=features)
+C3D = Path(os.environ.get("C3D_DIR", engine)).resolve()
 builder = SDK / "tools/native/build_core.py"
 
 

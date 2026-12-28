@@ -57,6 +57,7 @@ console.log("OK: " + frames + " quadros, tres telas, voo manual, automatico, pau
 tick = time = tris = 0;
 exited = false;
 labels.clear();
+logs.length = 0;
 const paths = new Set();
 let released = false, swapped = false;
 const native = {
@@ -70,25 +71,27 @@ const native = {
     nativeFree(handle) { assert.strictEqual(handle, 1); released = true; },
     nativeScreen(handle, index, d, state, left, top, w, h) {
         assert(handle === 1 && index === 0 && d >= 0);
-        assert(w === 704 && h === 396 && left === 160 && top === 100);
+        assert(w === 1024 && h === 464 && left === 0 && top === 66);
         assert((state & 2047) >= 96 && (state & 2047) <= 1952);
         assert(((state >>> 11) & 1023) >= 96 && ((state >>> 11) & 1023) <= 640);
         paths.add(state >>> 29);
-        if (tick > 72) return 0xffffffff;
+        if (tick > 172) return 0xffffffff;
         time += 22;
         swapped = true;
-        return 0x80100b96;
+        return (0xe0000000 | (900 << 18) | (9 << 14) | 10542) >>> 0;
     },
     present() { assert(!swapped, "segunda apresentacao apos swap"); time += 16; },
     getTouch() {
         swapped = false;
         ++tick;
-        if (tick === 90) return {touched:true, x:950, y:565};
-        return {touched: tick <= 60 && tick % 10 === 0, x:420, y:35};
+        if (tick === 190) return {touched:true, x:950, y:565};
+        return {touched: tick > 100 && tick <= 160 && tick % 10 === 0, x:420, y:35};
     }
 };
 vm.runInNewContext(source, {System:native}, {timeout:1000});
 assert.deepStrictEqual([...paths], [0,1,2,3,4]);
+assert(labels.has("10542 TRI"));
+assert(logs.some(s => s.includes("tris=10542/10542 flags=9 simd=1 work=14.4/14.4 swap=1 reuse=1")));
 assert(exited && released && !awake && labels.has("JS >") && tris > 0);
 console.log("OK: perfis CLRN, retorno ao JS e liberacao do modulo.");
 
@@ -112,6 +115,6 @@ const screens = {
     present() { presents++; }
 };
 vm.runInNewContext(source, {System:screens}, {timeout:1000});
-assert.deepStrictEqual(modes, [[1024,0],[512,0],[704,0],[1024,0]]);
-assert.strictEqual(presents, 5);
+assert.deepStrictEqual(modes, [[512,0],[704,0],[1024,0],[512,0]]);
+assert.strictEqual(presents, 7);
 console.log("OK: selecao do perfil e compatibilidade com VID1.");

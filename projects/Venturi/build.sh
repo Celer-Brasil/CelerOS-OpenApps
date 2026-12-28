@@ -12,8 +12,8 @@ import json, pathlib, sys
 p = pathlib.Path(sys.argv[1])
 app = json.loads(p.read_text())
 app["requires"].append("native")
-app["version"] = "0.5.0"
-app["changelog"] = "Mais de 1500 triângulos: ponte, casas, barcos, pinheiros e nuvens. Pintura da frente para trás com descarte por oclusão."
+app["version"] = "0.10.0"
+app["changelog"] = "Voo rasante com sombra da nave, espuma sob as asas nas curvas e reflexo do próximo arco no rio."
 p.write_text(json.dumps(app, indent=2, ensure_ascii=False) + "\n")
 PY
 node "$(python3 tools/sdk.py sdk)/tools/app_lint/lint.js" "$PWD/$out"
