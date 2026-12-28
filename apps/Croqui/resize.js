@@ -2,7 +2,7 @@
 // juntas: os dois cantos de uma parede e, opcionalmente, as unioes
 // exatas com outros objetos. Nao soldar pontos por proximidade na tela.
 
-function groups(G, items, axis, join, edited, roomsOnly, span) {
+function groups(G, items, axis, join, edited, roomsOnly, span, flexible) {
     var nodes = [], byPoint = {}, walls = {};
     function root(n) {
         while (n.parent) n = n.parent;
@@ -41,7 +41,7 @@ function groups(G, items, axis, join, edited, roomsOnly, span) {
     // Uma cota travada entre vertices transmite o deslocamento ate
     // a outra ponta. Pontos projetados sao conferidos apos follow.
     items.forEach(function(e,i) {
-        if (roomsOnly || !e.lock || i === edited) return;
+        if (roomsOnly || !e.lock || i === edited || flexible) return;
         var a = e.refs[0], b = e.refs[1];
         if (a.length === 2 && b.length === 2)
             unite(nodes[a[0]][a[1]], nodes[b[0]][b[1]]);
@@ -133,7 +133,7 @@ function endpoint(G,a,b,length) {
     return result;
 }
 
-function adjust(G,items,index,dim,length,fixed,join) {
+function adjust(G,items,index,dim,length,fixed,join,flexible) {
     var p = dim.p, refs = dim.refs || [], k = 1-fixed, ref = refs[k];
     var conflict = {error:'Não foi possível manter a ponta fixa. Troque a ponta ou separe as uniões.'};
     if (!(length > 0 && length <= 1000000 && Math.round(length) === length))
@@ -155,7 +155,7 @@ function adjust(G,items,index,dim,length,fixed,join) {
     for (var axis = 0; axis < 2; axis++) {
         var d = target[k][axis]-p[k][axis];
         if (!ref || !d) continue;
-        axes[axis] = groups(G,items,axis,join,index,false,span);
+        axes[axis] = groups(G,items,axis,join,index,false,span,flexible);
         if (!shift(axes[axis],ref,refs[fixed],d)) return conflict;
     }
     if (!ref) {
@@ -197,6 +197,11 @@ function adjust(G,items,index,dim,length,fixed,join) {
 }
 function resize(G,items,index,dim,length,fixed,join,locked,solver,rules) {
     var plan = adjust(G,items,index,dim,length,fixed,join);
+    // Num triangulo travado os lados podem girar. Repetir o deslocamento
+    // sem trata-los como barras de translacao e resolver as distancias juntas.
+    if (plan.error && solver && dim.refs && dim.refs[0] && dim.refs[1] &&
+        items.some(function(e,i) { return i !== index && e.lock; }))
+        plan = adjust(G,items,index,dim,length,fixed,join,true);
     if (plan.error) return plan;
     if (locked === undefined) locked = !!(dim.refs && dim.refs[0] && dim.refs[1]);
     if (locked || dim.lock) {
@@ -208,9 +213,10 @@ function resize(G,items,index,dim,length,fixed,join,locked,solver,rules) {
         plan.dim = G.withLock({p:plan.dim.p,off:dim.off,refs:dim.refs},locked);
         plan.items[plan.index] = plan.dim;
     }
-    if (solver && rules.length && solver.issue(plan.items,rules)) {
+    if (solver && (G.lockIssue(plan.items) || solver.issue(plan.items,rules))) {
         var refs = dim.refs || [];
-        var solved = solver.solve(plan.items,rules,{fixed:refs[fixed],prefer:refs});
+        var solved = solver.solve(plan.items,rules,{fixed:refs[fixed],prefer:refs,
+            numeric:!!G.lockIssue(plan.items)});
         if (solved.error) return solved;
         plan.items = solved.items;
         var active = plan.index === undefined ? index : plan.index;

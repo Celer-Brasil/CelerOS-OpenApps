@@ -63,7 +63,7 @@ Escolha **Cota** na barra inferior ou no menu **Mais**.
 
 Toque no número azul de um lado do terreno ou no valor de uma cota vinculada. Se estiver criando uma cota, escolha as pontas e toque no comprimento no painel lateral para ajustar o desenho e criar a cota de uma vez. **Afastar** continua movendo apenas a anotação. Em uma cota livre, a mudança afeta só a própria cota.
 
-Os cálculos usam centímetros inteiros, inclusive nas diagonais. Se a medida fizer o contorno se cruzar, zerar outra cota ou for incompatível com a ponta fixa, a prévia avisa e bloqueia **Aplicar**.
+O desenho final usa centímetros inteiros, inclusive nas diagonais. Se a medida fizer o contorno se cruzar, zerar outra cota ou for incompatível com a ponta fixa, a prévia avisa e bloqueia **Aplicar**.
 
 ## Medidas que controlam o desenho
 
@@ -78,11 +78,33 @@ Ao digitar um valor em uma cota com dois vínculos, inclusive em um lado azul do
 Abra **Mais > Restrições**, escolha a ferramenta, toque no desenho e confira a prévia antes de **Aplicar**.
 
 - **Igual** relaciona os comprimentos de dois lados. Toque primeiro no lado que tem a medida desejada e depois no outro. As medidas já travadas têm prioridade.
+- **Paralela** e **Perpendicular** relacionam dois lados, mesmo sem cruzamento. Toque primeiro na referência azul e depois no lado que ficará em laranja. Ao girar uma linha, o Croqui tenta manter sua primeira ponta e o comprimento. Travas e pontos fixos têm prioridade.
 - **Horizontal** e **Vertical** alinham uma linha ou dois vértices. Para selecionar um lado, toque longe das pontas.
 - **Ponto fixo** mantém as duas coordenadas do vértice.
 - **Coincidente** une dois vértices. Se já estão sobrepostos, toque duas vezes na mesma posição. Para prender um ponto a um segmento, toque no vértice e depois no interior do segmento. A prévia indica **Ponto na linha**.
 
-Em **Lista**, toque em uma regra para destacar a geometria ou remover a relação. Remova as regras do objeto antes de usar **Trim**, **Split** ou **Excluir** nele. **Salvar**, **Desfazer** e **Refazer** incluem as restrições. O cálculo usa centímetros inteiros e pode recusar conjuntos complexos ou incompatíveis.
+Em **Lista**, toque em uma regra para destacar a geometria ou remover a relação. Remova as regras do objeto antes de usar **Trim**, **Split** ou **Excluir** nele. **Salvar**, **Desfazer** e **Refazer** incluem as restrições. **Ver original** e **Ver prévia** comparam o resultado no mesmo enquadramento. As versões anteriores à 1.10 não reconhecem as novas regras angulares. Guarde uma cópia dos arquivos antigos se for voltar de versão.
+
+### Graus de liberdade
+
+O número no topo estima quantas coordenadas ainda podem variar de forma independente na posição atual. Uma linha livre tem quatro graus de liberdade. Fixar a primeira ponta tira dois, travar o comprimento tira mais um e alinhar na horizontal retira o último. A indicação **Totalmente definido** considera o desenho inteiro, incluindo outros objetos soltos. As anotações de cota não contam como objetos móveis.
+
+A prévia compara a contagem antes e depois. O aviso **Equações dependentes** indica que parte da regra já está implícita nessa posição. Por exemplo, a base de um cômodo retangular já é horizontal. A contagem é local e pode mudar em posições singulares. Uma solução incompatível ou fora do orçamento de cálculo bloqueia **Aplicar**.
+
+### Teste de um triângulo com três medidas travadas
+
+Desenhe um terreno triangular com base horizontal de 6 m e dois lados de 5 m. Trave as três medidas, fixe o canto inferior esquerdo e aplique **Horizontal** à base. Ao alterar a base para **8,00 m**, mantenha o canto esquerdo fixo. O vértice superior deve passar de 4 m para 3 m de altura. Desfaça, refaça e tente uma base de **10,50 m**. A prévia deve recusar essa última medida e preservar os dois lados de 5 m.
+
+### Implementação e comparação no computador
+
+A via linear resolve alinhamentos e vãos simples. A implementação ES5 do método DogLeg de Powell em [dogleg.js](dogleg.js) usa como referência o [PlaneGCS do FreeCAD](https://github.com/FreeCAD/FreeCAD/blob/8085208c8d6b5465b1b87dd1544588e7408091ed/src/Mod/Sketcher/App/planegcs/GCS.cpp#L2265). Para limitar memória e tempo no S31, ela trabalha nos componentes afetados, usa derivadas analíticas e calcula o passo de Gauss–Newton por CGLS com produtos esparsos. O limite é de 18 iterações por tentativa, com orçamento compartilhado entre a tentativa com preferências e a que usa apenas restrições obrigatórias. As coordenadas são arredondadas no fim e todas as regras e cotas são verificadas de novo. Conjuntos muito complexos ou sem solução na grade de centímetros podem ser recusados.
+
+Para comparar com a biblioteca [planegcs](https://planegcs.readthedocs.io/en/latest/), execute na raiz de OpenApps em ambiente Python isolado. O aparelho dispensa Python, Eigen e firmware novo.
+
+```sh
+python3 -m pip install planegcs==0.9.6
+python3 tools/compare_planegcs.py
+```
 
 ### Três contêineres com vãos de 3 m
 

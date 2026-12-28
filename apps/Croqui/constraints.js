@@ -1,7 +1,7 @@
 // Restricoes sobre vertices [objeto, canto] e lados [objeto, inicio].
 // O documento guarda as relacoes, nunca coordenadas de tela.
-module.exports = function(G) {
-    var names = {equal:'Igual',h:'Horizontal',v:'Vertical',fix:'Ponto fixo',co:'Coincidente',on:'Ponto na linha'};
+module.exports = function(G,dogleg) {
+    var names = {parallel:'Paralela',perp:'Perpendicular',equal:'Igual',h:'Horizontal',v:'Vertical',fix:'Ponto fixo',co:'Coincidente',on:'Ponto na linha'};
     var conflict = 'Restrições incompatíveis. Revise as medidas e os pontos fixos.';
     function end(items,r) {
         return [r[0],(r[1]+1)%G.points(items[r[0]]).length];
@@ -11,30 +11,42 @@ module.exports = function(G) {
         var p = edge(items,r);
         return Math.round(G.distance(p[0],p[1]));
     }
-    function issue(items,rules) {
+    function sides(kind) { return kind === 'equal' || kind === 'parallel' || kind === 'perp'; }
+    function aligned(items,r) {
+        var a = edge(items,r.a), b = edge(items,r.b);
+        var x = a[1][0]-a[0][0], y = a[1][1]-a[0][1];
+        var u = b[1][0]-b[0][0], v = b[1][1]-b[0][1];
+        var m = G.distance(a[0],a[1]), n = G.distance(b[0],b[1]);
+        // Desvio transversal de ate meio centimetro por eixo no lado curto.
+        var residual = r.kind === 'parallel' ? x*v-y*u : x*u+y*v;
+        return m > 0 && n > 0 && Math.abs(residual) <= Math.min(0.71*Math.max(m,n),0.1*m*n);
+    }
+    function ref(items,r,side) {
+        return Array.isArray(r) && r.length === 2 && G.anchor(items,r) &&
+            !(side && items[r[0]].kind === 'line' && r[1] !== 0);
+    }
+    function issue(items,rules,validateOnly) {
         if (!Array.isArray(rules) || rules.length > 64) return 'Use até 64 restrições geométricas.';
-        function ref(r,side) {
-            return Array.isArray(r) && r.length === 2 && G.anchor(items,r) &&
-                !(side && items[r[0]].kind === 'line' && r[1] !== 0);
-        }
         for (var i = 0; i < rules.length; i++) {
             var r = rules[i], bad = 'Restrição inválida.';
             if (!r || typeof r.kind !== 'string' || !Object.prototype.hasOwnProperty.call(names,r.kind) ||
-                !ref(r.a,r.kind === 'equal')) return bad;
+                !ref(items,r.a,sides(r.kind))) return bad;
             var a = G.anchor(items,r.a), b, ok;
             if (r.kind === 'fix') {
                 if (r.b !== undefined || !Array.isArray(r.p) || r.p.length !== 2) return bad;
+                if (!r.p.every(function(v) { return typeof v === 'number' && Math.abs(v) <= 1000000 && Math.round(v) === v; })) return bad;
                 ok = G.same(a,r.p);
             } else {
-                if (!ref(r.b,r.kind === 'equal' || r.kind === 'on') || G.same(r.a,r.b)) return bad;
+                if (!ref(items,r.b,sides(r.kind) || r.kind === 'on') || G.same(r.a,r.b)) return bad;
                 b = G.anchor(items,r.b);
+                if (r.kind === 'parallel' || r.kind === 'perp') ok = aligned(items,r);
                 if (r.kind === 'equal') ok = length(items,r.a) === length(items,r.b);
                 if (r.kind === 'h') ok = a[1] === b[1];
                 if (r.kind === 'v') ok = a[0] === b[0];
                 if (r.kind === 'co') ok = G.same(a,b);
                 if (r.kind === 'on') ok = G.segmentDistance(b,G.anchor(items,end(items,r.b)),a) <= 0.71;
             }
-            if (!ok) return 'Conflito com ' + names[r.kind] + ' #' + (i+1) + '.';
+            if (!ok && !validateOnly) return 'Conflito com ' + names[r.kind] + ' #' + (i+1) + '.';
         }
         return '';
     }
@@ -92,7 +104,7 @@ module.exports = function(G) {
             }
             return result;
         }
-        return {add:add,values:values};
+        return {add:add,values:values,rank:function() { return order.length; }};
     }
 
     // Os quatro cantos de um comodo usam apenas dois X e dois Y.
@@ -101,7 +113,7 @@ module.exports = function(G) {
         if (items[r[0]].kind === 'room') j = d ? (j >= 2 ? 1 : 0) : (j === 1 || j === 2 ? 1 : 0);
         return r[0]*128+j*2+d;
     }
-    function solve(items,rules,opt) {
+    function linear(items,rules,opt,accept) {
         opt = opt || {};
         var work = items, fail = {error:conflict}, pass;
         if (rules.length > 64) return {error:'Use até 64 restrições geométricas.'};
@@ -239,22 +251,41 @@ module.exports = function(G) {
         for (pass = 0; pass < 6; pass++) {
             var next = step();
             if (!next) return fail;
-            if (!issue(next,rules) && !G.lockIssue(next)) {
-                if (!G.valid({version:1,items:next})) return {error:'A solução criaria uma forma inválida.'};
-                for (var i = 0; i < next.length; i++) {
-                    var e = next[i];
-                    if (items[i].refs && !e.refs) return fail;
-                    if (e.kind === 'lot' && G.stats(e).area * G.stats(items[i]).area < 0) return fail;
-                    if (e.kind === 'room' && [0,1].some(function(d) {
-                        return (e.p[0][d]-e.p[1][d])*(items[i].p[0][d]-items[i].p[1][d]) < 0;
-                    })) return fail;
-                }
-                return {items:next};
-            }
+            if (accept(next)) return {items:next,method:'linear'};
             if (JSON.stringify(work) === JSON.stringify(next)) return fail;
             work = next;
         }
         return fail;
     }
-    return {names:names,end:end,edge:edge,issue:issue,uses:uses,remove:remove,solve:solve};
+    var numeric = dogleg(G,key,end,system,issue);
+    function solve(items,rules,opt) {
+        opt = opt || {};
+        var invalid = issue(items,rules,true);
+        if (invalid) return {error:invalid};
+        if (items.some(function(e) { return e.lock && (!e.refs || !e.refs[0] || !e.refs[1]); }))
+            return {error:conflict};
+        function accept(next) {
+            if (!G.valid({version:1,items:next}) || issue(next,rules)) return false;
+            if (opt.fixed && opt.fixed.length === 2 &&
+                !G.same(G.anchor(items,opt.fixed),G.anchor(next,opt.fixed))) return false;
+            return next.every(function(e,i) {
+                var old = items[i];
+                if (old.refs && !e.refs) return false;
+                if (e.kind === 'lot') return G.stats(e).area * G.stats(old).area > 0;
+                if (e.kind !== 'room') return true;
+                return [0,1].every(function(d) {
+                    return (e.p[0][d]-e.p[1][d])*(old.p[0][d]-old.p[1][d]) > 0;
+                });
+            });
+        }
+        // Via rapida para os alinhamentos e vaos retangulares da versao 1.9.
+        // Para angulos e malhas fechadas trabalhar em reais ate a validacao final.
+        if (!opt.numeric && !rules.some(function(r) { return (r.kind === 'parallel' || r.kind === 'perp') && !aligned(items,r); })) {
+            var simple = linear(items,rules,opt,accept);
+            if (simple.items) return simple;
+        }
+        return numeric.solve(items,rules,opt,accept);
+    }
+    return {names:names,end:end,edge:edge,sides:sides,issue:issue,uses:uses,remove:remove,
+            solve:solve,diagnose:numeric.diagnose};
 };

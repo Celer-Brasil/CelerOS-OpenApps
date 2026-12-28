@@ -8,7 +8,7 @@
     }
     var G = require('geometry'), P = require('paper'), T = System.theme();
     var D = require('drafting')(G,P), more = false, freeDim = false, dimRefs = [];
-    var C = require('constraints')(G), rules = [], relations = null, reference = false;
+    var C = require('constraints')(G,require('dogleg')), rules = [], relations = null, reference = false;
     var X = P.right, Y = P.bottom, label = P.label, meters = P.meters;
     var icon = require('icons'), pan = false, ortho = false, aqua = 0x2EB9;
     var names = {more:'Mais', trim:'Trim', split:'Split', pan: 'Mover', lot: 'Terreno', room: 'Cômodo', line: 'Linha', dim: 'Cota', edit: 'Editar'};
@@ -96,13 +96,16 @@
     }
     function reconcile(list,i,hit) {
         var next = G.follow(list);
-        if (rules.length && C.issue(next,rules)) {
+        var lock = G.lockIssue(next);
+        if ((rules.length && C.issue(next,rules)) || (hit && lock)) {
             var prefer = hit ? [[i,hit.j]] : [];
-            if (next[i] && next[i].kind !== 'dim')
-                G.points(next[i]).forEach(function(p,j) { prefer.push([i,j]); });
-            return C.solve(next,rules,{prefer:prefer});
+            if (next[i] && next[i].kind !== 'dim' && !(hit && lock))
+                G.points(next[i]).forEach(function(p,j) {
+                    if (!hit || j !== hit.j) prefer.push([i,j]);
+                });
+            return C.solve(next,rules,{prefer:prefer,numeric:!!hit && !!lock});
         }
-        return {items:next,error:G.lockIssue(next)};
+        return {items:next,error:lock};
     }
     function change(e, i) {
         var reason = G.error(e);
@@ -391,11 +394,16 @@
             if (!d.active) return;
             selected = d.index;
             if (d.hit) {
+                var last = d.point;
                 d.point = snap(x, y, selected, null, d);
+                // Quando a grade mantem a mesma alca, a solucao continua valida.
+                if (last && G.same(last,d.point) && items[selected].kind !== 'dim') {
+                    d.x = x; d.y = y; return;
+                }
                 if (joinRooms && items[selected].kind === 'room') {
                     if (!d.moveWalls) d.moveWalls = require('resize').roomDrag(G,items,d.hit);
                     d.rooms = d.moveWalls(d.point);
-                    if (rules.length && d.rooms.items) d.rooms = reconcile(d.rooms.items,selected,d.hit);
+                    if (d.rooms.items && (rules.length || d.rooms.error)) d.rooms = reconcile(d.rooms.items,selected,d.hit);
                     d.x = x; d.y = y;
                     return UI.invalidate();
                 }
@@ -418,7 +426,7 @@
                 } else d.preview = G.translate(e, Math.round((b[0] - a[0]) / step) * step,
                                                Math.round((b[1] - a[1]) / step) * step);
             }
-            if (rules.length && d.preview.kind !== 'dim') {
+            if (d.preview.kind !== 'dim' && (rules.length || (d.hit && items.some(function(obj) { return obj.lock; })))) {
                 var changed = items.slice();
                 changed[selected] = d.preview;
                 d.rooms = reconcile(changed,selected,d.hit);

@@ -269,7 +269,7 @@ exports.suite = function(runApp, check) {
     check('Unir ajusta a parede comum em um gesto e desligar permite separar',
           together.length === 2 && together[0].p[1][0] === 1500 && together[1].p[0][0] === 1500 &&
           apart.length === 2 && apart[0].p[1][0] !== apart[1].p[0][0]);
-    var resizeDim = require('./resize'), C = require('./constraints')(G);
+    var resizeDim = require('./resize'), C = require('./constraints')(G,require('./dogleg'));
     var relation = run(function(h) {
         h.pushPrompt(['Iguais','Sem','DeVolta','Reaberto']);
         h.tap(310,550); h.swipe(106,338,306,338); h.swipe(106,238,206,238);
@@ -287,6 +287,32 @@ exports.suite = function(runApp, check) {
     check('remover, desfazer e reabrir recuperam a relacao',
           !project('Sem').rules.length && project('DeVolta').rules.length === 1 &&
           project('Reaberto').rules.length === 1 && !C.issue(eq.items,eq.rules));
+    function angleTest(y) {
+        var r = run(function(h) {
+            h.pushPrompt(['Giro','Volta','Refeito','Aberto']);
+            h.tap(310,550); h.swipe(106,338,406,338); h.swipe(206,288,326,198);
+            h.tap(735,550); h.tap(890,320); h.tap(890,y);
+            h.tap(220,338); h.tap(265,243);
+            h.tap(900,36); h.tap(900,550); h.tap(900,36); h.tap(900,550); h.tap(570,32);
+            h.tap(760,32); h.tap(570,32); h.tap(871,32); h.tap(570,32);
+            h.tap(390,32); h.tap(470,32); h.tap(240,112); h.tap(570,32);
+        });
+        var doc = JSON.parse(r.env.FS.readTextFile(dir+'Giro.json'));
+        var loaded = JSON.parse(r.env.FS.readTextFile(dir+'Aberto.json'));
+        check('previa mostra os graus antes e depois do giro',r.log.indexOf('8 graus de liberdade') >= 0 &&
+              r.log.indexOf('7 graus de liberdade') >= 0 && r.log.indexOf('Volte à prévia para aplicar.') >= 0);
+        check('giro, desfazer, refazer e reabrir preservam a regra',
+              read(r,'Volta')[1].p[1][0] === 1200 &&
+              JSON.stringify(read(r,'Refeito')) === JSON.stringify(doc.items) &&
+              JSON.stringify(loaded) === JSON.stringify(doc) && !C.issue(loaded.items,loaded.rules));
+        return doc;
+    }
+    var right = angleTest(244), along = angleTest(190);
+    check('perpendicular pelo toque gira a segunda linha e conserva o comprimento',
+          right.rules[0].kind === 'perp' && G.same(right.items[1].p[1],[600,1500]) &&
+          G.same(right.items[0].p[1],[1600,500]));
+    check('paralela pelo toque conserva a primeira ponta e o comprimento',
+          along.rules[0].kind === 'parallel' && G.same(along.items[1].p[1],[1350,750]));
     var touching = run(function(h) {
         h.pushPrompt(['Unidas']);
         h.tap(310,550); h.swipe(106,338,306,338); h.swipe(306,338,306,238);
@@ -347,6 +373,53 @@ exports.suite = function(runApp, check) {
     check('restricoes contraditorias e referencias invalidas sao recusadas',
           !!C.solve(flat,[horizontal,vertical]).error && !!C.issue(flat,[{kind:'fix',a:[2,0],p:[0,0]}]) &&
           !!C.solve(G.follow([{kind:'line',p:[[0,0],[0,0]]},axes[1]]),[horizontal]).error);
+    var tri = [{kind:'lot',p:[[0,0],[600,0],[300,400]]}];
+    tri.push(bound(tri,[0,0],[0,1]),bound(tri,[0,1],[0,2]),bound(tri,[0,2],[0,0]));
+    var rigid = [pinOrigin,horizontal], beforeTri = JSON.stringify(tri);
+    var triEdit = run(function(h,env) {
+        var drawing = JSON.parse(beforeTri);
+        drawing.slice(1).forEach(function(dim) { dim.off = -80; });
+        env.FS.writeTextFile(env.FS.appData()+'Triangulo.json',JSON.stringify({version:1,items:drawing,rules:rigid}));
+        h.pushPrompt(['Oito','Seis']);
+        h.tap(470,32); h.tap(400,112); h.tap(390,428); h.tap(875,144);
+        type(h,'8+'); h.tap(900,550); h.tap(570,32); h.tap(760,32); h.tap(570,32);
+    });
+    var editedTri = read(triEdit,'Oito');
+    check('abrir e editar a base pelo teclado refaz o triangulo e desfaz em uma etapa',
+          editedTri.length === 4 && G.same(editedTri[0].p[2],[400,300]) && editedTri[1].lock === 800 &&
+          editedTri[2].lock === 500 && editedTri[3].lock === 500 && read(triEdit,'Seis')[1].lock === 600);
+    var widerTri = resizeDim(G,tri,1,tri[1],800,0,true,true,C,rigid);
+    check('triangulo fechado recalcula a altura com as duas diagonais travadas',
+          widerTri.items && G.same(widerTri.items[0].p[2],[400,300]) &&
+          G.same(widerTri.items[0].p[1],[800,0]) && !G.lockIssue(widerTri.items));
+    check('triangulo impossivel nao altera a geometria nem as cotas',
+          !!resizeDim(G,tri,1,tri[1],1050,0,true,true,C,rigid).error && JSON.stringify(tri) === beforeTri);
+    check('posto do jacobiano separa translacao, rotacao e dependencia',
+          C.diagnose(tri,[]).dof === 3 && C.diagnose(tri,[pinOrigin]).dof === 1 &&
+          C.diagnose(tri,rigid).dof === 0 && C.diagnose(tri,rigid.concat([horizontal])).dependent === 1);
+    var virtualRoom = [{kind:'room',p:[[0,0],[350,400]]}];
+    var natural = C.diagnose(virtualRoom,[horizontal]);
+    check('comodo tem quatro variaveis e sua base ja e horizontal',
+          natural.dof === 4 && natural.dependent === 1);
+    var perpRule = {kind:'perp',a:[0,0],b:[1,0]}, parRule = {kind:'parallel',a:[0,0],b:[1,0]};
+    check('conflito de angulo e referencia inexistente nao produzem previa aplicavel',
+          !!C.solve(right.items,[perpRule,parRule]).error &&
+          !!C.issue(right.items,[{kind:'parallel',a:[0,1],b:[1,0]}]));
+    var held = [{kind:'line',p:[[0,0],[600,0]]},{kind:'line',p:[[0,200],[600,200]]}];
+    var anchored = held.concat([{kind:'line',p:[[910,900],[1110,1250]]}]);
+    var rotating = C.solve(anchored,[perpRule],{prefer:[[0,0],[0,1],[1,0]],rotate:[1,0]});
+    check('giro de 90 graus a partir de paralelas isola a geometria desconectada',
+          rotating.items && G.same(rotating.items[1].p[1],[0,800]) && rotating.items[2] === anchored[2]);
+    var chain = [], links = [];
+    for (var link = 0; link < 65; link++) {
+        var pos = link*100;
+        chain.push({kind:'line',p:[[pos,0],[pos+(link ? 500 : 300),400]]});
+        if (link) links.push({kind:'parallel',a:[link-1,0],b:[link,0]});
+    }
+    var solvedChain = C.solve(chain,links,{prefer:[[0,0],[0,1]]});
+    check('64 relacoes angulares em cadeia dentro do orcamento',
+          solvedChain.items && !C.issue(solvedChain.items,links) &&
+          G.same(solvedChain.items[0].p[1],[300,400]) && C.diagnose(solvedChain.items,links).dof === 196);
     var pair = [flat[0],{kind:'line',p:[[150,80],[150,220]]}];
     var coincident = {kind:'co',a:[1,0],b:[0,1]}, on = {kind:'on',a:[1,0],b:[0,0]};
     var corner = C.solve(pair,[coincident],{prefer:[[0,1]]}).items;
