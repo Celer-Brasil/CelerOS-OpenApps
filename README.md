@@ -6,10 +6,14 @@ Explore [36 Store packages](apps) and three 3D projects for [CelerOS](https://gi
 
 | [Venturi](projects/Venturi) | [Salmoura](projects/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
-| ![Flight over a bridge](docs/s31-venturi.png) | ![Dalva in the warehouse](docs/s31-salmoura.png) | ![Eagle model in the GLB viewer](docs/s31-aguia.png) |
-| Flight simulator with its own rasterizer | Adventure with animated characters and fixed cameras | Inspect GLB models on a microSD card |
+| ![Sunset reflections on the river](docs/s31-venturi.png) | ![Dalva in the warehouse](docs/s31-salmoura.png) | ![Eagle model in the GLB viewer](docs/s31-aguia.png) |
+| Flight simulator using ordered rendering | Adventure with animated characters and fixed cameras | Inspect GLB models on a microSD card |
 
-These are Guition S31 captures. [C3D](https://github.com/Celer-Brasil/C3D) powers Salmoura and Visor 3D. See [measurements and test conditions](https://github.com/Celer-Brasil/CelerOS/wiki/3D-Rendering).
+These are Guition S31 captures. [C3D](https://github.com/Celer-Brasil/C3D) powers Venturi, Salmoura and Visor 3D. See [measurements and test conditions](https://github.com/Celer-Brasil/CelerOS/wiki/3D-Rendering).
+
+## A geometry challenge in Croqui CAD
+
+Draw a triangle with two 5 m sides and a 6 m base. Lock its dimensions and change the base to 8 m. The height falls from 4 m to 3 m. Try 10.50 m and the preview rejects the change because the two sides cannot meet. [Follow the steps](apps/Croqui#teste-de-um-triângulo-com-três-medidas-travadas) or run `node tools/test_croqui.js "$PWD/../CelerOS"` after setup.
 
 ## Games and samples
 
@@ -28,7 +32,7 @@ node ../CelerOS/tools/sdk/celer.js test "$PWD/apps/Cronometro" --ms 600
 node ../CelerOS/tools/sdk/celer.js emu "$PWD/apps/Croqui" --out /tmp/croqui.png
 ```
 
-For the full host checks, install g++, libpng development headers and the Python packages listed in C3D's `requirements.txt`. Run `bash tools/check.sh`. The scripts also work inside the CelerOS `open_apps` submodule. Set `CELEROS_DIR` or `C3D_DIR` to use custom checkouts.
+Venturi requires C3D with `ordered.h`. If your SDK lacks it, set `C3D_DIR` to an updated checkout. For the full host checks, install g++, libpng development headers and the Python packages listed in C3D's `requirements.txt`. Run `bash tools/check.sh`. The scripts also work inside the CelerOS `open_apps` submodule. Set `CELEROS_DIR` or `C3D_DIR` to use custom checkouts.
 
 ## Install and contribute
 

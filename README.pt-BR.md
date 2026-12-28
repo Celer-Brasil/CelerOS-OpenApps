@@ -6,10 +6,14 @@ Explore [36 pacotes da Loja](apps) e três projetos 3D do [CelerOS](https://gith
 
 | [Venturi](projects/Venturi) | [Salmoura](projects/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
-| ![Voo sobre a ponte](docs/s31-venturi.png) | ![Dalva no galpão](docs/s31-salmoura.png) | ![Águia no visualizador de GLB](docs/s31-aguia.png) |
-| Simulador de voo com rasterizador próprio | Aventura com personagens animados e câmeras fixas | Inspeção de modelos GLB do microSD |
+| ![Reflexos do pôr do sol no rio](docs/s31-venturi.png) | ![Dalva no galpão](docs/s31-salmoura.png) | ![Águia no visualizador de GLB](docs/s31-aguia.png) |
+| Simulador de voo com renderização ordenada | Aventura com personagens animados e câmeras fixas | Inspeção de modelos GLB do microSD |
 
-As capturas são da Guition S31. Salmoura e Visor 3D usam a [C3D](https://github.com/Celer-Brasil/C3D). Veja as [medições e condições de teste](https://github.com/Celer-Brasil/CelerOS/wiki/Renderizacao-3D).
+As capturas são da Guition S31. Venturi, Salmoura e Visor 3D usam a [C3D](https://github.com/Celer-Brasil/C3D). Veja as [medições e condições de teste](https://github.com/Celer-Brasil/CelerOS/wiki/Renderizacao-3D).
+
+## Um desafio de geometria no Croqui CAD
+
+Desenhe um triângulo com dois lados de 5 m e base de 6 m. Trave as medidas e mude a base para 8 m. A altura cai de 4 m para 3 m. Tente 10,50 m e a prévia recusa a alteração porque os lados já não se encontram. [Siga o passo a passo](apps/Croqui#teste-de-um-triângulo-com-três-medidas-travadas) ou execute `node tools/test_croqui.js "$PWD/../CelerOS"` após preparar o ambiente.
 
 ## Jogos e exemplos
 
@@ -28,7 +32,7 @@ node ../CelerOS/tools/sdk/celer.js test "$PWD/apps/Cronometro" --ms 600
 node ../CelerOS/tools/sdk/celer.js emu "$PWD/apps/Croqui" --out /tmp/croqui.png
 ```
 
-Para conferir o conjunto, instale g++, os cabeçalhos de desenvolvimento da libpng e os pacotes Python de `requirements.txt` da C3D. Rode `bash tools/check.sh`. Os scripts também funcionam dentro do submódulo `open_apps` do CelerOS. Use `CELEROS_DIR` ou `C3D_DIR` para indicar outros caminhos.
+O Venturi requer C3D com `ordered.h`. Se o SDK ainda não incluir esse arquivo, indique um checkout atualizado em `C3D_DIR`. Para conferir o conjunto, instale g++, os cabeçalhos de desenvolvimento da libpng e os pacotes Python de `requirements.txt` da C3D. Rode `bash tools/check.sh`. Os scripts também funcionam dentro do submódulo `open_apps` do CelerOS. Use `CELEROS_DIR` ou `C3D_DIR` para indicar outros caminhos.
 
 ## Instalar e contribuir
 
