@@ -7,6 +7,7 @@ node "$sdk/tools/app_lint/lint.js" "$PWD/apps"
 node "$sdk/tools/sdk/celer.js" test "$PWD/apps/Cronometro" --ms 600
 node tools/test_croqui.js "$sdk"
 node projects/Venturi/check.js
+node projects/Visor3D/test_ui.js
 python3 projects/Salmoura/test_assets.py
 node projects/Salmoura/test_panel.js
 mkdir -p build-host

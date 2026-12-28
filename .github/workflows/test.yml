@@ -20,7 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: git -C CelerOS submodule update --init tools/native/c3d
-      - run: python3 -m pip install -r CelerOS/tools/native/c3d/requirements.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: Celer-Brasil/C3D
+          ref: b08334717bbdd7db8719ba8dd0fda6238b5834fe
+          path: C3D
+      - run: python3 -m pip install -r C3D/requirements.txt
       - run: sudo apt-get update && sudo apt-get install -y libpng-dev
       - run: bash apps/tools/check.sh
