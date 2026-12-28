@@ -70,18 +70,15 @@ int main() {
             assert(core_glb(memory,3,0) == expected);
         }
         core_set(memory,4,0x111f32); core_set(memory,5,0x495967);
-        core_set(memory,7,0x9daac0); core_set(memory,16,-2100); core_set(memory,17,-2900);
-        core_set(memory,18,3600); core_set(memory,19,0xffebce); core_set(memory,20,18300);
-        core_set(memory,272,2100); core_set(memory,273,1800);
-        core_set(memory,274,2000); core_set(memory,275,0x88ccff); core_set(memory,276,12100);
+        assert(!core_glb(memory,4,5));
         std::vector<uint16_t> pixels[2];
         for (auto& p:pixels) p.resize(800*600);
         unsigned maxVisible = 0;
-        for (int frame=0; frame<36; ++frame) {
+        for (int frame=0; frame<60; ++frame) {
             float yaw = 0.43f+frame*0.175f;
             core_set(memory,8,4445*sin(yaw)); core_set(memory,9,-4445*cos(yaw));
             core_set(memory,10,1182); core_set(memory,13,0); core_set(memory,14,1440);
-            core_glb(memory,4,frame/12);
+            if (frame%12 == 0) assert(core_glb(memory,4,frame/12));
             auto& px = pixels[frame%2];
             CelerScreen screen{px.data(),800,800,600,0,8|(frame>1?16:2),nullptr,nullptr};
             assert(core_frame(memory,16,&screen));
@@ -89,6 +86,22 @@ int main() {
             unsigned vis = core_get(memory,0,0);
             assert(vis && vis <= expected);
             if (vis > maxVisible) maxVisible = vis;
+        }
+        // A escala nao pode deixar blocos da outra pagina no retorno a 1x.
+        for (int w : {736,1024}) {
+            std::vector<uint16_t> target(w*600), original;
+            CelerScreen screen{target.data(),w,w,600,0,2,nullptr,nullptr};
+            for (int scale : {0,2,0}) {
+                screen.arg = scale;
+                assert(core_frame(memory,0,&screen) && !core_get(memory,2,0));
+                if (original.empty()) original = target;
+                else if (scale) {
+                    assert(target != original);
+                    for (int y=0; y<600; ++y) for (int x=0; x<w; ++x)
+                        assert(target[y*w+x] == target[(y&~1)*w+(x&~1)]);
+                } else assert(target == original);
+                screen.flags = CELER_SCREEN_RETAINED;
+            }
         }
         preview(memory,path);
         std::cout << path << " " << maxVisible << "/" << expected << " OK" << std::endl;

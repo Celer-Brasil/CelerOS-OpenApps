@@ -6,12 +6,15 @@
 #define C3D_BG_WIDTH 16
 #define C3D_BG_HEIGHT 8
 #define C3D_MAX_TRIANGLES 12288
+#define C3D_STRIP_HEIGHT 4
+#define C3D_SCALE_OFFSET (2304u * 1024u)
 #define C3D_VERTEX_RGB
+#define C3D_PIXEL_SCALE
 #define C3D_DITHER_SKY
 #include "engine.cpp"
 
 namespace glb {
-constexpr uint32_t kMemory = 2304 * 1024;
+constexpr uint32_t kMemory = C3D_SCALE_OFFSET;
 constexpr unsigned kParts = 64, kBatch = 682, kMax = kTris;
 static_assert(kBatch * 3 <= kVerts && kBatch * kObjects >= kMax);
 struct Attribute { uint32_t offset, stride, count, type; };
@@ -201,6 +204,45 @@ static uint32_t build(Import& d, const uint8_t* bin) {
     }
     return m.meshes;
 }
+
+// Iluminacao no espaco do modelo. A orbita nao invalida o cache por vertice.
+static void lighting(void* memory, int mode) {
+    const auto lamp = [&](int id, int kind, int x, int y, int z, int color, int power) {
+        const int k = id << 8;
+        if (kind != DirectionalLight) {
+            core_set(memory,k|SetLightX,x);
+            core_set(memory,k|SetLightY,y);
+            core_set(memory,k|SetLightZ,z);
+        }
+        if (kind != PointLight) {
+            // O foco aponta para a origem. O C3D normaliza a direcao.
+            const int scale = kind == SpotLight ? -100 : 100;
+            core_set(memory,k|SetDirectionX,x*scale);
+            core_set(memory,k|SetDirectionY,y*scale);
+            core_set(memory,k|SetDirectionZ,z*scale);
+            if (kind == SpotLight) {
+                core_set(memory,k|SetConeInner,992546); // 7 graus
+                core_set(memory,k|SetConeOuter,951057); // 18 graus
+            }
+        }
+        core_set(memory,k|SetLightKind,kind);
+        core_set(memory,k|SetLightColor,color);
+        core_set(memory,k|SetLightPower,power);
+    };
+    if (mode == 3) {
+        core_set(memory,SetAmbient,0x394158);
+        lamp(0,DirectionalLight,4000,850,-950,0xffda99,1550);
+        lamp(1,DirectionalLight,-2200,-2500,-900,0x6abfff,1250);
+    } else if (mode == 4) {
+        core_set(memory,SetAmbient,0x394257);
+        lamp(0,SpotLight,1400,-3300,1800,0xfff2dc,21000);
+        lamp(1,DirectionalLight,1000,-1800,-800,0x80aaff,750);
+    } else {
+        core_set(memory,SetAmbient,0x9daac0);
+        lamp(0,PointLight,-2100,-2900,3600,0xffebce,18300);
+        lamp(1,PointLight,2100,1800,2000,0x88ccff,12100);
+    }
+}
 } // namespace glb
 
 /** Entrada 5: arquivo, cabecalho, atributos, primitiva, concluir, iluminacao. */
@@ -219,11 +261,18 @@ extern "C" uint32_t core_glb(void* scratch, int32_t op, int32_t arg) {
         for (unsigned i = 0; i < d.model.meshes; ++i) core_set(scratch,SetMesh | (i<<8),i);
         return d.total;
     }
-    if (op == 4) {
+    if (op == 4 && unsigned(arg) < 5 && d.model.meshes && d.model.meshes <= kObjects && d.total <= kMax) {
+        lighting(scratch,arg);
         for (unsigned i = 0; i < d.total; ++i) {
             auto& f = d.model.faces[i];
             f.flags = uint8_t((f.flags & FaceDouble) | (arg == 2 ? 0 : FaceVertexRGB) | (arg == 1 ? FaceGlow : 0));
         }
+        // Reutiliza apenas a cauda ociosa dos vertices, com fallback por lote.
+        const auto& last = d.model.mesh[d.model.meshes-1];
+        size_t used = last.vertAt - offsetof(Model,data) + last.verts*(sizeof(Vertex)+3);
+        used = (used + 3) & ~size_t(3);
+        for (unsigned i = 0; i < d.model.meshes && used <= sizeof(d.model.data); ++i)
+            used += cacheLighting(state(scratch), i, d.model.data+used, sizeof(d.model.data)-used);
         return 1;
     }
     return 0;

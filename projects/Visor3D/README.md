@@ -10,9 +10,15 @@ e troca de buffers quando o firmware oferece SWP1.
 - Toque no contador entre as setas para abrir a galeria. As setas trocam
   o modelo. Arraste para orbitar, faça pinça para ampliar e toque no centro
   entre os botões de zoom para restaurar a câmera.
-- **Material** alterna entre Estúdio, Cor base e Argila. **Tela** troca
-  entre 736 × 600, 640 × 520 e 512 × 416. Pause o giro para comparar
-  o mesmo ângulo. O desenho continua rodando para medir o custo.
+- **Material** alterna entre Estúdio, Cor base, Argila, Rasante e Foco.
+  Rasante usa duas luzes direcionais de cores diferentes para destacar
+  relevos. Foco usa um cone de luz apontado para o centro do modelo.
+- **Tela** começa em Auto. Durante o giro ou arraste, quatro quadros
+  acima de 18 ms ativam a escala 2× do C3D. Após 30 quadros abaixo de
+  9 ms ou ao encerrar o movimento, o visor volta à resolução nativa.
+  A escala automática funciona também em tela cheia e independe do PPA.
+  Para comparar perfis fixos, selecione PPA 2x, 736 × 600, 640 × 520 ou
+  512 × 416. O PPA fica disponível quando há memória e suporte no firmware.
 - O botão ao lado do giro ocupa 1024 × 600. Um toque simples na cena
   traz os controles de volta. O X fecha o visor.
 - FPS mede quadros apresentados pelo app. O tempo em ms usa o contador
@@ -54,10 +60,14 @@ python3 "$(python3 tools/sdk.py sdk)/tools/celerctl.py" -p "$PORT" logcat --dump
 
 O JS percorre a cena padrão com matrizes locais ou TRS. O módulo nativo
 confere os intervalos do BIN, centraliza o modelo e transforma Y para cima
-em Z para cima. Ele usa 2304 KiB de scratch. Durante a leitura, o GLB ocupa
+em Z para cima. O visor pede 2604 KiB de scratch. Se o bloco não couber, tenta
+2304 KiB e desativa apenas o modo PPA. Durante a leitura, o GLB ocupa
 o espaço que será usado pelos lotes temporários de desenho. A opção
 `C3D_VERTEX_RGB` acrescenta RGB linear depois dos vértices de cada lote
-em memória. O formato padrão dos pacotes C3M1 permanece igual.
+em memória. A iluminação ocupa 12 bytes por vértice na parte livre do
+lote de dados. Quando falta espaço, os lotes restantes usam iluminação
+dinâmica. O log mostra quantos lotes usam o cache e os indicadores
+`sram`, `simd` e `ppa`. O formato padrão dos pacotes C3M1 permanece igual.
 
 - Até 1 MiB por GLB, JSON de 64 KiB, um BIN embutido, 64 primitivas
   e 12.288 triângulos no total. Até 65.536 posições por primitiva.

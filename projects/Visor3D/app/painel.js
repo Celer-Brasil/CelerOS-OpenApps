@@ -54,7 +54,7 @@ function option(y, name, value) {
     label(name,768,y+26,soft,1,4); label(value,966,y+26,ink,2,6);
     arrow(985,y+26,1);
 }
-function hud(files,index,spin,mode,w,h,zoom,textured) {
+function hud(files,index,spin,mode,w,h,zoom,textured,screenMode) {
     S.fillRect(736,0,288,600,panel);
     cube(768,34); label("Visor 3D",795,34,ink,2,4);
     box(957,12,49,44,10,tile);
@@ -68,8 +68,8 @@ function hud(files,index,spin,mode,w,h,zoom,textured) {
     label(files.length ? (index+1)+" / "+files.length : "-",894,152,ink);
     box(754,192,252,59,11,tile);
     label("FPS",796,206,soft); label("ms",880,206,soft); label("Faces",964,206,soft);
-    option(285,"Material",["Estúdio","Cor base","Argila"][mode]);
-    option(346,"Tela",w+" x "+h);
+    option(285,"Material",["Estúdio","Cor base","Argila","Rasante","Foco"][mode]);
+    option(346,"Tela",screenMode || w+" x "+h);
     box(754,407,60,50,11,tile); line(775,432,793,432,2,ink);
     box(946,407,60,50,11,tile); line(967,432,985,432,2,ink); line(976,423,976,441,2,ink);
     box(822,407,116,50,11,tile);
