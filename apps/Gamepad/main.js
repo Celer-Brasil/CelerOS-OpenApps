@@ -12,7 +12,7 @@ var A = require("celeros.app");
 require("celeros.app.style");
 var G = require("celeros.gamepad");
 
-A.init();
+A.init({ navigation: true });
 var T = A.style.T;
 require("celeros.app.layout");
 var area = A.layout.bounds({ top: 40 });

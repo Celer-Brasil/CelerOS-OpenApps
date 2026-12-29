@@ -42,7 +42,7 @@ E.init({ dir: "2D Runner", fps: 60, save: "surfer.", keepAwake: false,
 var T = E.theme, W = E.W, H = E.H, S = System;
 var TK = E.ui.preset("neon");
 var glass = S.getInfo() || {}, panelW = glass.screenW || W;
-var scaleX = Math.min(1, (glass.screenH || H) * W / (panelW * H));
+var scaleX = Math.min(1, (glass.appHeight || glass.screenH || H) * W / (panelW * H));
 var wide = panelW >= 640 && scaleX < 0.75;
 var inset = E.inset || 0, edgeY = Math.ceil(inset / scaleX);
 var menuW = wide ? 98 : Math.min(166, W - inset * 2);

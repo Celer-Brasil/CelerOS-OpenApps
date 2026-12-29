@@ -11,7 +11,7 @@
 var A = require("celeros.app");
 require("celeros.app.style");
 
-A.init();
+A.init({ navigation: true });
 var HAS_DISP = true;
 try { HAS_DISP = System.getInfo().hasDisplay !== false; } catch (e) {}
 if (HAS_DISP) A.style.preset("soft");

@@ -1545,14 +1545,19 @@ function drawTitle(s, E) {
     // Menu no helper da engine (altura derivada dos itens, ancorado no
     // rodape): o card fixo de 250 px em y=206 empurrava o COMO JOGAR para
     // fora do vidro de 480 e os botoes de 56/44 liam gigantes.
+    // Cache da cena: menuBox e menuCard devem usar a mesma margem.
+    if (!s.menuOptions) {
+        var bar = System.getInfo().navigationBarHeight || 0;
+        s.menuOptions = { bottom: Math.round(8 * E.U) + Math.ceil(bar / 4) };
+    }
     var MITEMS = [
         { label: 'JOGAR', value: 'play', icon: 'play' },
         { label: 'SOBREVIVENCIA', value: 'survive' },
         { label: 'DUELO', value: 'duel' },
         { label: 'COMO JOGAR', value: 'how' }
     ];
-    var mbox = E.ui.menuBox(MITEMS);
-    var mpick = E.ui.menuCard(MITEMS);
+    var mbox = E.ui.menuBox(MITEMS, s.menuOptions);
+    var mpick = E.ui.menuCard(MITEMS, s.menuOptions);
     if (mpick) s.act = mpick;
     // chips DEPOIS do card: desenhados antes, a borda do card cortava a base
     // dos badges no meio (o arredondamento de baixo sumia)

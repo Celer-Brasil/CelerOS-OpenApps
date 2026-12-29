@@ -4,19 +4,19 @@
   "studio": "0.1.0",
   "name": "Painel",
   "packageName": "br.celer.painel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Celer Studio",
   "description": "Exemplo de programa do Celer Studio (runtime app): estado do dispositivo, brilho e volume.",
   "type": "App",
   "category": "Utility",
   "api": 51,
   "requires": [],
-  "topbar": false,
+  "topbar": true,
   "permissions": [
     "system"
   ],
   "deps": {},
-  "changelog": "0.1.0: exemplo do modo programa",
+  "changelog": "0.2.0 - Instruções de navegação em Sobre conforme o modo da barra do sistema.\n0.1.0: exemplo do modo programa",
   "canvas": {
     "w": 240,
     "h": 320,

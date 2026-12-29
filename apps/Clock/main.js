@@ -12,7 +12,7 @@ require("celeros.app.icons");
 require("celeros.app.widgets");
 require("celeros.app.list");
 require("celeros.app.layout");
-A.init();
+A.init({ navigation: true });
 
 var T = A.style.T;
 

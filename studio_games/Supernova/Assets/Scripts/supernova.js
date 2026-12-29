@@ -720,12 +720,17 @@ function drawTitle(s, E) {
     // Menu no helper da engine (ancorado no rodape, altura dos itens): o card
     // fixo em y=318 com 150 deixava o INFINITO cortado pelo vidro de 480.
     // O chip de recorde vai como badge da linha primaria.
+    // Cache da cena: menuBox e menuCard devem usar a mesma margem.
+    if (!s.menuOptions) {
+        var bar = System.getInfo().navigationBarHeight || 0;
+        s.menuOptions = { bottom: Math.round(8 * E.U) + Math.ceil(bar / 4) };
+    }
     var MITEMS = [
         { label: 'CAMPANHA', value: 'camp', icon: 'play', badge: 'REC ' + s.best,
           badgeColor: OURO, badgeTextColor: 0x0000 },
         { label: 'INFINITO', value: 'endless', icon: 'refresh' }
     ];
-    var mpick = E.ui.menuCard(MITEMS);
+    var mpick = E.ui.menuCard(MITEMS, s.menuOptions);
     if (mpick) s.act = mpick;
 }
 

@@ -29,7 +29,7 @@ require("celeros.app.list");
 require("celeros.app.panels");
 require("celeros.app.mesh");
 
-A.init();
+A.init({ navigation: true });
 A.style.preset("soft");
 A.mesh.family("s");
 

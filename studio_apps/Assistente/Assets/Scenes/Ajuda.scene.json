@@ -55,7 +55,7 @@
           "id": "c_16dc2df7",
           "fields": {
             "w": 204,
-            "text": "Componentes: ai.chat dispara pela chave \"pedir\" e grava em \"resposta\"; ai.speak fala o texto quando \"falar\" fica true; mic.record grava enquanto o dedo esta na tecla. Sem a chave do provedor no aparelho a resposta vem com erro no estado \"erro\".",
+            "bind": "ajuda",
             "lines": 8
           }
         }

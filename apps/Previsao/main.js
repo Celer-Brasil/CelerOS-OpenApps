@@ -15,7 +15,7 @@ require("celeros.app.style");     // hero card + botoes tokenizados
 
 require("celeros.app.layout");
 
-A.init();
+A.init({ navigation: true });
 var T = A.style.T;
 var area = A.layout.bounds({ top: 40 });
 var gap = 5, captionH = UI.lineHeight("caption");

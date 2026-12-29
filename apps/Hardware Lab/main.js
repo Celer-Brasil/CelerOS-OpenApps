@@ -11,7 +11,7 @@ var A = require("celeros.app");
 require("celeros.app.layout");
 require("celeros.app.form");
 var HW = require("celeros.hw");
-A.init();
+A.init({ navigation: true });
 
 var T = A.T || System.theme();
 var safe = A.layout.bounds({ top: 40 });

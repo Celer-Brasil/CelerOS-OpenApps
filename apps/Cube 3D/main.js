@@ -11,7 +11,7 @@ var A = require("celeros.app");
 require("celeros.app.layout");
 require("celeros.app.style");
 require("celeros.app.icons");
-A.init();
+A.init({ navigation: true });
 A.style.preset("soft");
 var T = A.style.T;
 var S = System;

@@ -31,7 +31,7 @@ E.init({ dir: "Pong Duplo", fps: 60, save: "pong.", keepAwake: false,
 var T = E.theme, W = E.W, H = E.H, S = System, U = E.U;
 var TK = E.ui.preset("neon");
 var glass = S.getInfo() || {};
-var scaleX = Math.min(1, (glass.screenH || H) * W / ((glass.screenW || W) * H));
+var scaleX = Math.min(1, (glass.appHeight || glass.screenH || H) * W / ((glass.screenW || W) * H));
 var wide = (glass.screenW || W) >= 640;
 var edge = Math.max(8, E.inset || 0);
 var center = wide ? 58 : W / 2;

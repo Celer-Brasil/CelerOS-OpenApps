@@ -1,5 +1,6 @@
 // Freedoom 0.13.0 para Guition S31. O motor executa 35 tics por segundo.
 (function (S) {
+    var info;
     var controls=require("panel"), h=0, kb=0, phase=1, stage=0, held=0, touching=false;
     var black=0x0801, steel=0x4208, paper=0xef5a, amber=0xfd43, red=0xc103;
     var menu=true, paused=false, won=false, dirty=true;
@@ -48,7 +49,7 @@
             frame(525,451,314,82,false);
             label("CONTINUAR",682,491,paper,4);
         }
-        label("FREEDOOM  0.13.0    /    GUITION S31",512,566,0x9cd3,2);
+        label(info.navigationBarHeight ? "Deslize da borda inferior para abrir a navegação" : "FREEDOOM  0.13.0    /    GUITION S31",512,566,0x9cd3,2);
         S.present();
         dirty=false;
     }
@@ -104,10 +105,14 @@
         if(dirty) drawMenu();
     }
     function run() {
-        var info=S.getInfo();
+        info=S.getInfo();
         if(info.board!=="guition-s31" || !info.hasNative) throw Error("Requer Guition S31 com CLRN");
         if(!S.setNativeCanvas(true) || S.screenWidth()!==1024 || S.screenHeight()!==600)
             throw Error("Requer tela de 1024 x 600");
+        // Ao reabrir por Recentes, nao entregue o toque de selecao ao jogo.
+        if (info.navigationBarHeight) {
+            while (S.getTouches().length) S.delay(12);
+        }
         S.keepAwake(true);
         var next=0,frames=0,t=0,steps=0,pcm=false,last=0,carry=1000,pending=0;
         while(true) {

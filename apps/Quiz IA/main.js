@@ -13,7 +13,7 @@ require("celeros.app.style");     // cards/botoes tokenizados
 require("celeros.app.widgets");   // header, anel de progresso, segmented
 
 require("celeros.app.layout");
-A.init();
+A.init({ navigation: true });
 var T = A.style.T;
 var area = A.layout.bounds({ top: 40 });
 var LX = area.x, LW = area.w, cx = LX + LW / 2, bottom = area.y + area.h;

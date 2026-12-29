@@ -31,7 +31,7 @@ E.init({ dir: "Physics Drop", fps: 50, save: "drop.", keepAwake: false,
 var T = E.theme, W = E.W, H = E.H, S = System;
 var TK = E.ui.preset("soft");
 var glass = S.getInfo() || {};
-var panelW = glass.screenW || W, panelH = glass.screenH || H;
+var panelW = glass.screenW || W, panelH = glass.appHeight || glass.screenH || H;
 var wide = panelW >= 640 && panelW > panelH;
 var inset = E.inset || 0;
 var scaleX = Math.min(1, panelH * W / (panelW * H));

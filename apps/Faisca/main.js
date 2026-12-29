@@ -1,6 +1,6 @@
 // Faisca na Guition. So entrada, controles laterais e ritmo no JS.
 (function (S) {
-    var h = 0, last = -1, audio = true, soundHeld = false;
+    var navigation = false, h = 0, last = -1, audio = true, soundHeld = false;
     var ink = 0x10e6, face = 0x1949, rim = 0x4229, paper = 0xef5b, red = 0xfd03;
     function label(s, x, y, c, f) {
         S.setTextColor(c);
@@ -30,7 +30,7 @@
                 S.fillRect(x + 29, 84, 134, 2, red);
             }
             label("FAÍSCA", 96, 52, paper, 2);
-            label("S31", 928, 52, paper, 2);
+            label(navigation ? "Tela cheia" : "S31", 928, 52, paper, 2);
             S.fillRoundRect(10, 344, 168, 58, 8, ink);
             S.fillRoundRect(65, 289, 58, 168, 8, ink);
             S.fillSmoothCircle(94, 373, 17, face);
@@ -106,10 +106,16 @@
         if (!info.hasNative) throw Error("O firmware precisa ter CLRN ativo");
         if (!S.setNativeCanvas(true) || S.screenWidth() !== 1024 || S.screenHeight() !== 600)
             throw Error("Requer tela de 1024 x 600");
+        // Ao reabrir por Recentes, nao entregue o toque de selecao ao jogo.
+        if (info.navigationBarHeight) {
+            while (S.getTouches().length) S.delay(12);
+        }
         h = S.nativeLoad(S.appDir() + "/faisca.bin", 4);
         if (h < 1 || S.nativeCall(h, 0, 0, 4) !== 1) throw Error("Falha no módulo nativo");
         S.keepAwake(true);
+        navigation = !!info.navigationBarHeight;
         controls(256);
+        if (navigation) label("Deslize da base para navegar", 512, 300, paper, 2);
         S.present();
         var t = S.millis(), deadline = t, count = 0, shown = 0, skips = 0;
         while (true) {

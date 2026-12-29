@@ -15,7 +15,7 @@ require("celeros.app.widgets");
 require("celeros.app.data");
 var createBoard = require("board");
 
-A.init();
+A.init({ navigation: true });
 var T = A.style.preset("soft");
 // A fisica e a grade mantem as unidades originais. Somente o desenho
 // e a leitura dos toques passam pela transformacao do campo.

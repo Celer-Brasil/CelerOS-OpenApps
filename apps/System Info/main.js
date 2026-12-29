@@ -12,7 +12,7 @@ require("celeros.app.fmt");       // bytes/uptime no formato do sistema
 require("celeros.app.style");     // tokens + cards (sombra/gradiente no frame cheio)
 
 require("celeros.app.layout");
-A.init();
+A.init({ navigation: true });
 var T = A.style.T;
 A.style.preset("soft");
 var cap = A.caps.probe();

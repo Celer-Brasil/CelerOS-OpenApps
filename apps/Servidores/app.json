@@ -1,7 +1,8 @@
 {
   "name": "Servidores",
   "packageName": "br.celer.servidores",
-  "version": "0.2.10",
+  "version": "0.3.0",
+  "topbar": true,
   "author": "CelerOS",
   "description": "Painel visual das máquinas: barras de memória e disco, processador, temperatura e placa. Os containers abrem em cards ao tocar na máquina.",
   "type": "App",
@@ -12,8 +13,9 @@
     "fs"
   ],
   "deps": {
+    "celeros.app": "^1.2.0",
     "celeros.app.kit": "^1.0.0",
     "celeros.app.style": "^1.0.0"
   },
-  "changelog": "0.2.10 - o nome do servidor nao cobre mais o sistema quando a letra desce (g, p, y). 0.2.9 - o card ocupa a tela ate os pontos; containers na ultima linha."
+  "changelog": "0.3.0 - O conteúdo respeita a área útil do app e deixa espaço para revelar a barra de navegação automática.\n0.2.10 - o nome do servidor nao cobre mais o sistema quando a letra desce (g, p, y). 0.2.9 - o card ocupa a tela ate os pontos; containers na ultima linha."
 }

@@ -7,10 +7,16 @@
         if (info.board !== "guition-s31" || !info.hasNative || !S.setNativeCanvas(true) ||
             S.screenWidth() !== 1024 || S.screenHeight() !== 600)
             throw Error("Requer Guition S31 com CLRN");
+        // Ao reabrir por Recentes, nao entregue o toque de selecao ao jogo.
+        if (info.navigationBarHeight) {
+            while (S.getTouches().length) S.delay(12);
+        }
         S.keepAwake(true);
         S.fillScreen(0x0863);
         S.setTextColor(0xffff);
         S.drawString("Hypersomnia RV   /   Carregando Minilab", 55, 100, 2);
+        if (info.navigationBarHeight)
+            S.drawString("Navegação: deslize para cima do centro da borda inferior", 55, 145, 2);
         S.present();
         h = S.nativeLoad(S.appDir() + "/core.bin", 1264);
         if (h < 1) throw Error("Falha ao carregar o núcleo nativo");

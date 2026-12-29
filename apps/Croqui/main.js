@@ -9,6 +9,9 @@
     var G = require('geometry'), P = require('paper'), T = System.theme();
     var D = require('drafting')(G,P), more = false, freeDim = false, dimRefs = [];
     var C = require('constraints')(G,require('dogleg')), rules = [], relations = null, reference = false;
+    // A fileira inferior divide a borda com o gesto de navegacao.
+    var edge = Math.ceil((System.getInfo().navigationBarHeight || 0) / 4);
+    var toolH = Math.min(66, System.screenHeight() - P.bottom - 36 - edge);
     var X = P.right, Y = P.bottom, label = P.label, meters = P.meters;
     var icon = require('icons'), pan = false, ortho = false, aqua = 0x2EB9;
     var names = {more:'Mais', trim:'Trim', split:'Split', pan: 'Mover', lot: 'Terreno', room: 'Cômodo', line: 'Linha', dim: 'Cota', edit: 'Editar'};
@@ -814,7 +817,7 @@
         for (var i = 0; i < modes.length; i++) {
             var mode = modes[i], w = widths[i];
             var on = mode === 'more' ? more || (!pan && cutting()) : !more && mode === (pan ? 'pan' : tool);
-            if (pict(mode,names[mode],left,Y+33,w-6,66,on,false,true)) {
+            if (pict(mode,names[mode],left,Y+33,w-6,toolH,on,false,true)) {
                 if (mode === 'more') more = !more;
                 else choose(mode);
                 return;

@@ -4,20 +4,20 @@
   "studio": "0.1.0",
   "name": "Assistente",
   "packageName": "br.celer.assistente",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Celer Studio",
   "description": "Exemplo multimodal do Celer Studio: conversa por texto e voz (AI.chat com input_audio + AI.speak).",
   "type": "App",
   "category": "Utility",
   "api": 51,
   "requires": [],
-  "topbar": false,
+  "topbar": true,
   "permissions": [
     "net",
     "mic"
   ],
   "deps": {},
-  "changelog": "0.1.0: exemplo multimodal (chat + voz)",
+  "changelog": "0.2.0 - Ajuda de navegação adaptada à tela e à barra do sistema.\n0.1.0: exemplo multimodal (chat + voz)",
   "canvas": {
     "w": 240,
     "h": 320,

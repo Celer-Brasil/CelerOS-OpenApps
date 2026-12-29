@@ -10,7 +10,7 @@ require("celeros.app.style");
 require("celeros.app.layout");
 require("celeros.app.icons");
 require("celeros.app.widgets");
-A.init();
+A.init({ navigation: true });
 
 // ---- tema: "" segue o sistema; o resto e um preset do A.style ---------------
 var PRESETS = ["soft", "flat", "neon", "paper"];

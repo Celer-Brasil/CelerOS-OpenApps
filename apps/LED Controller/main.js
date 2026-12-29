@@ -5,7 +5,7 @@
 var A = require("celeros.app");
 require("celeros.app.form");      // rows + pedido validado do pino
 require("celeros.app.layout");
-A.init();
+A.init({ navigation: true });
 
 var T = A.T || System.theme();
 var area = A.layout.bounds({ top: 40 });

@@ -10,6 +10,19 @@
             throw Error("Requer Guition S31 com CLRN");
         if(!S.setNativeCanvas(true) || S.screenWidth()!==1024 || S.screenHeight()!==600)
             throw Error("Requer painel de 1024 x 600");
+        // Ao reabrir por Recentes, nao entregue o toque de selecao ao jogo.
+        if (info.navigationBarHeight) {
+            while (S.getTouches().length) S.delay(12);
+        }
+        // A tela de carga da lugar ao primeiro quadro sem atrasar o motor.
+        if (info.navigationBarHeight) {
+            S.fillScreen(0x1082);
+            S.setTextColor(0xffff);
+            S.drawString("Faróis", 48, 212, 4);
+            S.setTextColor(0xbdf7);
+            S.drawString("Para mostrar a navegação, deslize para cima do centro da borda inferior.", 48, 278, 2);
+            S.present();
+        }
         h=S.nativeLoad(S.appDir()+"/farois.bin",1216);
         if(h<1)throw Error("PSRAM insuficiente");
         S.keepAwake(true);

@@ -1029,12 +1029,17 @@ function drawTitle(s, E) {
     // Menu no helper da engine: altura derivada dos itens e ancorado no
     // rodape. O card fixo (152 px em y=318) deixava o SAIR raspando o vidro
     // de 480, com os botoes de 46/40 lendo grandes demais.
+    // Cache da cena: menuBox e menuCard devem usar a mesma margem.
+    if (!s.menuOptions) {
+        var bar = System.getInfo().navigationBarHeight || 0;
+        s.menuOptions = { bottom: Math.round(8 * E.U) + Math.ceil(bar / 4) };
+    }
     var MITEMS = [
         { label: 'JOGAR', value: 'pick', icon: 'play' },
         { label: 'AJUDA', value: 'how' },
         { label: 'SAIR', value: 'exit' }
     ];
-    var mpick = E.ui.menuCard(MITEMS);
+    var mpick = E.ui.menuCard(MITEMS, s.menuOptions);
     if (mpick) s.act = mpick;
     if (s.how) {
         var r = E.ui.modal('how', { title: 'COMO JOGAR', body: HOW_BODY, buttons: HOW_BTNS });

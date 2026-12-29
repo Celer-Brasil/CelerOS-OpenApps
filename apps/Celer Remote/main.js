@@ -16,7 +16,7 @@ require("celeros.app.layout");
 require("celeros.app.style");
 require("celeros.app.widgets");   // header e acoes; traz icons
 
-A.init();
+A.init({ navigation: true });
 var T = A.style.T;
 var safe = A.layout.bounds({ top: 40 });
 var page = A.layout.constrain(safe, 610);

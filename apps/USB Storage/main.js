@@ -11,7 +11,7 @@ var A = require("celeros.app");
 require("celeros.usb");
 var msc = require("celeros.usb.msc");
 
-A.init();
+A.init({ navigation: true });
 var HAS_DISP = System.getInfo().hasDisplay !== false;
 var T = A.T;
 var CB = { color: T.card, radius: 10, stroke: true };

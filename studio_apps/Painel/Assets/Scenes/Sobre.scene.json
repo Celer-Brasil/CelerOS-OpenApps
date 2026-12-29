@@ -58,7 +58,7 @@
           "id": "c_686ad802",
           "fields": {
             "w": 204,
-            "text": "Este app foi montado no Celer Studio com o runtime \"app\": cada cena e uma tela, cada entidade e um widget do toolkit do sistema (UI.*). O estado da tela e um objeto JSON que os widgets leem e que scripts ES5 podem mudar.",
+            "bind": "ajuda",
             "lines": 9
           }
         }

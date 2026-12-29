@@ -818,12 +818,17 @@ function drawTitle(s, E) {
     // Menu no helper da engine (altura derivada dos itens, ancorado no
     // rodape): card fixo de 190 px em y=270 com botoes de 58/42 ficava
     // gigante no vidro de 480 e o COMO JOGAR raspava o rodape.
+    // Cache da cena: menuBox e menuCard devem usar a mesma margem.
+    if (!s.menuOptions) {
+        var bar = System.getInfo().navigationBarHeight || 0;
+        s.menuOptions = { bottom: Math.round(8 * E.U) + Math.ceil(bar / 4) };
+    }
     var MITEMS = [
         { label: 'JOGAR', value: 'play', icon: 'play' },
         { label: 'COMO JOGAR', value: 'how' }
     ];
-    var mbox = E.ui.menuBox(MITEMS);
-    var mpick = E.ui.menuCard(MITEMS);
+    var mbox = E.ui.menuBox(MITEMS, s.menuOptions);
+    var mpick = E.ui.menuCard(MITEMS, s.menuOptions);
     if (mpick) s.act = mpick;
     // chips DEPOIS do card: desenhados antes, a borda do card cortava a base
     // dos badges no meio (o arredondamento de baixo sumia)

@@ -2,12 +2,12 @@
   "name": "Hypersomnia RV",
   "packageName": "celeros.hyperrv",
   "author": "Team Hypersomnia / adaptação CelerOS",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "api": 63,
   "type": "Game",
   "category": "Arcade",
   "description": "Partidas locais 2x2 em fy_minilab com três bots. Requer CLRN e /sd/hyperrv/mini.bin do pacote Hypersomnia-RV-S31.zip da versão v1.20.0 do GitHub.",
-  "changelog": "0.4.0 - Arsenal por toque com CyberSpray, Baka47 e Deagle. Cada arma mantém sua munição durante a rodada.",
+  "changelog": "0.5.0 - Ao abrir por Recentes, o toque de seleção não aciona o jogo. Indicação do gesto de navegação.\n0.4.0 - Arsenal por toque com CyberSpray, Baka47 e Deagle. Cada arma mantém sua munição durante a rodada.",
   "boards": [
     "guition-s31"
   ],

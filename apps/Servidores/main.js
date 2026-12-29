@@ -7,7 +7,7 @@ var A = require("celeros.app");
 require("celeros.app.kit");
 require("celeros.app.style");
 
-A.init();
+A.init({ navigation: true });
 var T = A.style.T;
 
 var ROW = 40;
