@@ -2,12 +2,12 @@
 
 **English** · [Português](README.pt-BR.md)
 
-Explore [36 Store packages](apps) and three 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
+Explore [36 Store packages](apps) and two 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
 
 | [Venturi](projects/Venturi) | [Salmoura](projects/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
 | ![Sunset reflections on the river](docs/s31-venturi.png) | ![Dalva in the warehouse](docs/s31-salmoura.png) | ![Eagle model in the GLB viewer](docs/s31-aguia.png) |
-| Flight simulator using ordered rendering | Adventure with animated characters and fixed cameras | Inspect GLB models on a microSD card |
+| Flight simulator using ordered rendering | Adventure with fixed cameras · separate repository | Inspect GLB models on a microSD card |
 
 These are Guition S31 captures. [C3D](https://github.com/Celer-Brasil/C3D) powers Venturi, Salmoura and Visor 3D. See [measurements and test conditions](https://github.com/Celer-Brasil/CelerOS/wiki/3D-Rendering).
 

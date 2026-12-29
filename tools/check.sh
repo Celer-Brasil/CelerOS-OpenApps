@@ -8,14 +8,11 @@ node "$sdk/tools/sdk/celer.js" test "$PWD/apps/Cronometro" --ms 600
 node tools/test_croqui.js "$sdk"
 node projects/Venturi/check.js
 node projects/Visor3D/test_ui.js
-python3 projects/Salmoura/test_assets.py
-node projects/Salmoura/test_panel.js
 mkdir -p build-host
 flags=(-std=c++17 -Wall -Wextra -O2 -I"$c3d")
 g++ "${flags[@]}" -fsanitize=address,undefined -fno-sanitize-recover=all projects/Venturi/native/test.cpp -o build-host/venturi
 build-host/venturi
 g++ "${flags[@]}" projects/Visor3D/test.cpp -lpng -o build-host/visor
-g++ "${flags[@]}" projects/Salmoura/replay.cpp -o build-host/replay
 node tools/native/freeheroes/test_loader.js
 node tools/native/faisca/test.js
 for test in touch hid pacing; do

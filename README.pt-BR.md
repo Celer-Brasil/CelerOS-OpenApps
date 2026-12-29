@@ -2,12 +2,12 @@
 
 [English](README.md) · **Português**
 
-Explore [36 pacotes da Loja](apps) e três projetos 3D do [CelerOS](https://github.com/Celer-Brasil/CelerOS). O [Cronômetro](apps/Cronometro) é um exemplo curto em ES5. O [Celer Remote](apps/Celer%20Remote) controla robôs e o [Croqui CAD](apps/Croqui) permite desenhar plantas e exportar arquivos DXF.
+Explore [36 pacotes da Loja](apps) e dois projetos 3D do [CelerOS](https://github.com/Celer-Brasil/CelerOS). O [Cronômetro](apps/Cronometro) é um exemplo curto em ES5. O [Celer Remote](apps/Celer%20Remote) controla robôs e o [Croqui CAD](apps/Croqui) permite desenhar plantas e exportar arquivos DXF.
 
 | [Venturi](projects/Venturi) | [Salmoura](projects/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
 | ![Reflexos do pôr do sol no rio](docs/s31-venturi.png) | ![Dalva no galpão](docs/s31-salmoura.png) | ![Águia no visualizador de GLB](docs/s31-aguia.png) |
-| Simulador de voo com renderização ordenada | Aventura com personagens animados e câmeras fixas | Inspeção de modelos GLB do microSD |
+| Simulador de voo com renderização ordenada | Aventura com câmeras fixas · repositório independente | Inspeção de modelos GLB do microSD |
 
 As capturas são da Guition S31. Venturi, Salmoura e Visor 3D usam a [C3D](https://github.com/Celer-Brasil/C3D). Veja as [medições e condições de teste](https://github.com/Celer-Brasil/CelerOS/wiki/Renderizacao-3D).
 
