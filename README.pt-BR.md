@@ -4,7 +4,7 @@
 
 Explore [36 pacotes da Loja](apps) e dois projetos 3D do [CelerOS](https://github.com/Celer-Brasil/CelerOS). O [Cronômetro](apps/Cronometro) é um exemplo curto em ES5. O [Celer Remote](apps/Celer%20Remote) controla robôs e o [Croqui CAD](apps/Croqui) permite desenhar plantas e exportar arquivos DXF.
 
-| [Venturi](projects/Venturi) | [Salmoura](projects/Salmoura) | [Visor 3D](projects/Visor3D) |
+| [Venturi](projects/Venturi) | [Salmoura](https://github.com/Celer-Brasil/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
 | ![Reflexos do pôr do sol no rio](docs/s31-venturi.png) | ![Dalva no galpão](docs/s31-salmoura.png) | ![Águia no visualizador de GLB](docs/s31-aguia.png) |
 | Simulador de voo com renderização ordenada | Aventura com câmeras fixas · repositório independente | Inspeção de modelos GLB do microSD |
