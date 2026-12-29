@@ -1,6 +1,7 @@
 // Visor 3D - bancada da Guition S31. O painel fica fora do alvo SWP1.
 (function (S) {
     "use strict";
+    var nav = !!S.getInfo().navigationBarHeight;
     var GLB = require("glb"), dir = "/sd/modelos", files = [], index = 0, h = 0;
     var P = require("painel"), text = P.label, bg = 0x0863, soft = 0x9699, gold = 0xfda8;
     var mode = 0, sizes = [[736,600,2],[736,600,1],[736,600],[640,520],[512,416]], size = 0, width = 736, height = 600;
@@ -73,17 +74,17 @@
         if (page >= 0) {
             if (!previous) {
                 if (p.y < 90) { page = -1; layout(); }
-                else if (p.y >= 510) {
+                else if (p.y >= 510 && (!nav || p.y < 580)) {
                     var pages = Math.ceil(files.length/8);
                     page = (page+pages+(p.x < 512 ? -1 : 1))%pages;
                     dirty = true;
-                } else if (p.y >= 98) {
+                } else if (p.y >= 98 && p.y < 510) {
                     var at = page*8 + 2*Math.floor((p.y-98)/103) + (p.x >= 512 ? 1 : 0);
                     if (at < files.length) { page = -1; open(at-index); }
                 }
             }
         } else if (!previous && !full && p.x >= 750) {
-            if (p.y < 65 && p.x >= 950) return false;
+            if (!nav && p.y < 65 && p.x >= 950) return false;
             if (p.y >= 120 && p.y < 185) {
                 if (p.x < 818 || p.x >= 942 || !files.length) open(p.x < 818 ? -1 : 1);
                 else page = Math.floor(index/8);
@@ -131,7 +132,7 @@
         }
         if (dirty) {
             if (!full) {
-                P.hud(files,index,spin,mode,width,height,zoom,model && model.textured,auto() ? "Auto "+(factor || 1)+"x" : scaled() ? "PPA 2x" : "");
+                P.hud(files,index,spin,mode,width,height,zoom,model && model.textured,auto() ? "Auto "+(factor || 1)+"x" : scaled() ? "PPA 2x" : "",nav);
                 meter();
             }
             if (error) text(error.substring(0,68),368,300,gold);
@@ -180,7 +181,7 @@
         open(0);
         while (input(S.getTouches())) draw();
     } catch (e) {
-        if (e.message === "app exit") throw e;
+        if (e === "OS_EXIT" || (e && (e.celerExit || e.message === "app exit"))) throw e;
         S.print("VISOR " + (e.stack || e)); S.fillScreen(bg);
         text(String(e.message || e).substring(0,78),512,300,gold); S.delay(3000);
     } finally {

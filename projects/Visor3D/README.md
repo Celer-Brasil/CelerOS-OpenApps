@@ -1,6 +1,6 @@
 # Visor 3D na Guition S31
 
-Aplicativo local de bancada para inspecionar arquivos glTF 2.0 binários
+Aplicativo da Loja para a Guition S31 com CLRN para inspecionar arquivos glTF 2.0 binários
 (`.glb`) em `/sd/modelos`. A geometria vem do próprio arquivo no cartão.
 O [Celer 3D](https://github.com/Celer-Brasil/C3D) renderiza a cena com z-buffer, dois núcleos
 e troca de buffers quando o firmware oferece SWP1.
@@ -20,7 +20,7 @@ e troca de buffers quando o firmware oferece SWP1.
   Para comparar perfis fixos, selecione PPA 2x, 736 × 600, 640 × 520 ou
   512 × 416. O PPA fica disponível quando há memória e suporte no firmware.
 - O botão ao lado do giro ocupa 1024 × 600. Um toque simples na cena
-  traz os controles de volta. O X fecha o visor.
+  traz os controles de volta. Para sair, deslize do centro da borda inferior e toque em Início. Em sistemas com a barra antiga, use o X.
 - FPS mede quadros apresentados pelo app. O tempo em ms usa o contador
   de ciclos do C3D a **320 MHz** e exclui o tempo de espera pela troca.
   Faces conta os triângulos enviados para rasterização, inclusive os

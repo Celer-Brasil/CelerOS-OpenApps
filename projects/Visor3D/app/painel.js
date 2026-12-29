@@ -54,11 +54,13 @@ function option(y, name, value) {
     label(name,768,y+26,soft,1,4); label(value,966,y+26,ink,2,6);
     arrow(985,y+26,1);
 }
-function hud(files,index,spin,mode,w,h,zoom,textured,screenMode) {
+function hud(files,index,spin,mode,w,h,zoom,textured,screenMode,nav) {
     S.fillRect(736,0,288,600,panel);
     cube(768,34); label("Visor 3D",795,34,ink,2,4);
-    box(957,12,49,44,10,tile);
-    line(975,27,989,41,2,soft); line(989,27,975,41,2,soft);
+    if (!nav) {
+        box(957,12,49,44,10,tile);
+        line(975,27,989,41,2,soft); line(989,27,975,41,2,soft);
+    }
     S.fillRect(754,68,252,1,edge);
     fit(files.length ? title(files[index]) : "Sem modelos",880,99,252);
     box(754,128,60,49,11,edge); arrow(784,152,-1);
@@ -85,7 +87,7 @@ function hud(files,index,spin,mode,w,h,zoom,textured,screenMode) {
         line(976+11*a,500+11*b,976+11*a,500+4*b,2,ink);
     }
     label(textured ? "Texturas indisponíveis" : "Arraste para girar",880,552,textured ? gold : soft);
-    label("Use a pinça para ampliar",880,576,soft);
+    label(nav ? "Deslize da base para navegar" : "Use a pinça para ampliar",880,576,soft);
 }
 function gallery(files,index,page) {
     S.fillScreen(dark);

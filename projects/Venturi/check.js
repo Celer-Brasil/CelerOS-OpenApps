@@ -118,3 +118,21 @@ vm.runInNewContext(source, {System:screens}, {timeout:1000});
 assert.deepStrictEqual(modes, [[512,0],[704,0],[1024,0],[512,0]]);
 assert.strictEqual(presents, 7);
 console.log("OK: selecao do perfil e compatibilidade com VID1.");
+
+// Um toque no antigo Sair nao termina o voo no perfil de navegacao.
+let navTick = 0;
+const navLabels = [];
+const stop = new Error("fim");
+assert.throws(() => vm.runInNewContext(source, {System: {
+    ...screens, getInfo: () => ({hasNative:true,navigationBarHeight:52}),
+    getTouch() {
+        if (++navTick > 5) throw stop;
+        if (navTick === 2) return {touched:true,x:955,y:568};
+        if (navTick === 4) return {touched:true,x:805,y:560};
+        return {touched:false};
+    },
+    drawString(s) { navLabels.push(s); }
+}}, {timeout:1000}), e => e === stop);
+assert(!navLabels.includes("SAIR"));
+assert(navLabels.includes("Deslize da base para navegar"));
+console.log("OK: barra automatica e dica de navegacao na pausa.");

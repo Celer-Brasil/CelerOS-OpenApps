@@ -38,3 +38,22 @@ for (const ppa of [true,false]) {
     assert.ok(sizes.includes(640) && sizes.includes(512));
 }
 console.log("OK: cinco materiais, troca de escala, giro, pausa, tela cheia e fallback sem PPA.");
+
+// O X antigo nao responde no modo de navegacao. Saida do SO libera o CLRN.
+let count=0, released=false, navHud=false;
+const navSystem = {
+    screenWidth:()=>1024,screenHeight:()=>600,setNativeCanvas:()=>true,
+    getInfo:()=>({hasNative:true,navigationBarHeight:52}),
+    appDir:()=>"/app",millis:()=>22*count,keepAwake(){},fillScreen(){},exitApp(){},
+    print(s){assert.ok(!s.includes("erro"),s);},nativeLoad:()=>1,nativeFree(){ released=true; },nativeCall:()=>1,nativeScreen:()=>4,
+    getTouches() {
+        if (++count===4) throw "OS_EXIT";
+        return count===2 ? [{x:980,y:35,id:0}] : [];
+    }
+};
+const navPanel={label(){},meter(){},readCatalog(){},hud(...args){navHud=args.at(-1);}};
+assert.throws(()=>vm.runInNewContext(fs.readFileSync(__dirname+"/app/main.js","utf8"),{
+    System:navSystem,FS:{listDir:()=>["modelo.glb"]},require:name=>name==="painel" ? navPanel : {load:()=>({total:100})}
+},{timeout:1000}), e=>e==="OS_EXIT");
+assert(navHud && released && count===4);
+console.log("OK: navegacao sem X e liberacao do visor pelo sistema.");

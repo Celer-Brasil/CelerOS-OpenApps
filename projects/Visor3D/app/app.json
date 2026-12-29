@@ -1,15 +1,22 @@
 {
   "name": "Visor 3D",
-  "packageName": "local.visor3d",
-  "version": "0.4.0",
+  "packageName": "celeros.visor3d",
+  "version": "0.5.0",
   "api": 62,
   "type": "App",
   "category": "Utility",
   "author": "CelerOS",
-  "description": "Inspecione modelos GLB do microSD com o Celer 3D.",
-  "changelog": "Luz rasante e foco para inspecionar relevos. Tela automática adapta o giro ao tempo de renderização e recupera os detalhes em repouso.",
-  "boards": ["guition-s31"],
-  "requires": ["native", "psram"],
-  "permissions": ["fs"],
+  "description": "Explore modelos GLB de /sd/modelos em 3D, com zoom, rotação e cinco modos de iluminação. Guition S31 com CLRN.",
+  "changelog": "0.5.0 - O painel usa a navegação do sistema e a galeria preserva a borda do gesto.\nLuz rasante e foco para inspecionar relevos. Tela automática adapta o giro ao tempo de renderização e recupera os detalhes em repouso.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "native",
+    "psram"
+  ],
+  "permissions": [
+    "fs"
+  ],
   "topbar": false
 }

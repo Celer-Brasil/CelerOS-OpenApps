@@ -1,15 +1,19 @@
 {
   "name": "Venturi",
-  "packageName": "local.venturi",
-  "version": "0.1.0",
+  "packageName": "celeros.venturi",
+  "version": "0.11.0",
   "api": 62,
   "topbar": false,
-  "boards": ["guition-s31"],
+  "boards": [
+    "guition-s31"
+  ],
   "permissions": [],
-  "requires": ["psram"],
+  "requires": [
+    "psram"
+  ],
   "author": "CelerOS",
   "type": "Game",
   "category": "Arcade",
-  "description": "Laboratório de voo 3D no cânion.",
-  "changelog": "Primeiro teste de voo na Guition S31."
+  "description": "Pilote uma nave no cânion, atravesse os arcos e alterne entre o piloto automático e o controle por toque. Guition S31 com CLRN.",
+  "changelog": "0.11.0 - Controles de voo afastados da borda e gesto de navegação indicado na pausa.\n0.10.0 - Voo rasante com sombra da nave, espuma sob as asas nas curvas e reflexo do próximo arco no rio.\nPrimeiro teste de voo na Guition S31."
 }

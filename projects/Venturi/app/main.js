@@ -6,9 +6,13 @@
         S.exitApp();
         return;
     }
+    var info = S.getInfo ? S.getInfo() : {};
+    // O gesto parte do centro da base. Preserve a borda sem mover a cena.
+    var edge = Math.max(7, Math.ceil((info.navigationBarHeight || 0) / 4));
+    var buttonH = 600 - edge - 541, mid = 541 + Math.floor(buttonH / 2);
     var core = 0, profile = 0, flags = 0, work = 0, simd = 0;
     var profiles = ["SIMD", "PPA", "DMA2D", "1 CPU", "2 CPU", "JS"];
-    if (typeof S.nativeScreen === "function" && S.getInfo().hasNative) {
+    if (typeof S.nativeScreen === "function" && info.hasNative) {
         core = S.nativeLoad(S.appDir() + "/flight.bin", 1152);
     }
     if (core < 1) profile = 5;
@@ -36,9 +40,9 @@
         polys += 2;
     }
     function button(cx, width, label, active) {
-        box(cx - width / 2, 541, width, 52, active ? 0x126b : panel);
-        box(cx - width / 2, 590, width, 3, active ? cyan : dim);
-        text(label, cx, 566, active ? cyan : ice, 1, 5);
+        box(cx - width / 2, 541, width, buttonH, active ? 0x126b : panel);
+        box(cx - width / 2, 597 - edge, width, 3, active ? cyan : dim);
+        text(label, cx, mid, active ? cyan : ice, 1, 5);
     }
     var shown = {};
     function setView() {
@@ -113,11 +117,11 @@
         }
         if (shown.paused === undefined) {
             button(269, 164, "TELA  " + (mode + 1) + "/3", false);
-            button(953, 108, "SAIR", false);
+            if (!info.navigationBarHeight) button(953, 108, "SAIR", false);
         }
         if (shown.paused !== paused) {
             box(370, 542, 340, 49, dark);
-            text(paused ? "Voo em pausa" : "Arraste para pilotar", 538, 566, gray, 1, 5);
+            text(paused ? (info.navigationBarHeight ? "Deslize da base para navegar" : "Voo em pausa") : "Arraste para pilotar", 538, mid, gray, 1, 5);
             button(802, 172, paused ? "VOLTAR" : "PAUSA", paused);
             shown.paused = paused;
         }
@@ -357,13 +361,13 @@
             profile = (profile + 1) % profiles.length;
             fps = flags = work = simd = 0;
             dirty = resetStats = true;
-        } else if (!held && t.y >= 536) {
+        } else if (!held && t.y >= 536 && t.y < 600 - edge) {
             if (t.x < 182) auto = !auto;
             else if (t.x < 360) {
                 mode = (mode + 1) % 3;
                 setView(); resetStats = true; fps = 0;
             }
-            else if (t.x >= 897) return false;
+            else if (t.x >= 897) return !!info.navigationBarHeight;
             else if (t.x >= 710) { paused = !paused; resetStats = true; }
             dirty = true;
         } else if (!paused && t.y >= top && t.y < top + h) {

@@ -6,6 +6,8 @@ o centro da nave pelos arcos e toque em **MANUAL** para retomar a rota.
 **TELA** muda a resolução da área 3D. O seletor superior alterna os caminhos
 de vídeo. **PAUSA** congela a cena para comparar perfis no mesmo instante.
 
+A versão da Loja requer a Guition S31 com CLRN. Para sair, deslize do centro da borda inferior e toque em Início.
+
 A versão nativa usa o [C3D](https://github.com/Celer-Brasil/C3D) em modo
 ordenado. O motor projeta a nave, monta as listas por faixa e entrega as
 imagens ao painel. A rota, os modelos, o piloto e o HUD ficam no Venturi.
