@@ -1,0 +1,19 @@
+{
+  "name": "Campo Minado Godot",
+  "packageName": "local.c3d.campominado",
+  "version": "1.0.0",
+  "api": 62,
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Abra todas as casas que não escondem minas. Toque para abrir; segure o dedo ou ligue Bandeira para marcar uma mina. Fácil, médio, difícil e grade personalizada. A primeira jogada é sempre segura.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "changelog": "1.0.0 - Port do Campo Minado de Awfy (MIT) para a tela de 1024 x 600 da S31: casas de 40, 30 e 26 px, pool fixo de 480 casas, botão Bandeira além do toque longo, grade personalizada com passos, relógio e contador de minas. Feito no Godot 4.8."
+}
