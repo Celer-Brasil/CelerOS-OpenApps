@@ -1,8 +1,8 @@
 {
   "name": "Campo Minado Godot",
   "packageName": "local.c3d.campominado",
-  "version": "1.0.0",
-  "api": 62,
+  "version": "1.1.0",
+  "api": 70,
   "type": "Game",
   "category": "Arcade",
   "author": "CelerOS",
@@ -11,9 +11,11 @@
     "guition-s31"
   ],
   "requires": [
-    "psram"
+    "psram",
+    "native"
   ],
   "permissions": [],
   "topbar": false,
-  "changelog": "1.0.0 - Port do Campo Minado de Awfy (MIT) para a tela de 1024 x 600 da S31: casas de 40, 30 e 26 px, pool fixo de 480 casas, botão Bandeira além do toque longo, grade personalizada com passos, relógio e contador de minas. Feito no Godot 4.8."
+  "main": "main.clrn",
+  "changelog": "1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do Campo Minado de Awfy (MIT) para a tela de 1024 x 600 da S31: casas de 40, 30 e 26 px, pool fixo de 480 casas, botão Bandeira além do toque longo, grade personalizada com passos, relógio e contador de minas. Feito no Godot 4.8."
 }

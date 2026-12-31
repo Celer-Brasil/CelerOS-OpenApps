@@ -1,0 +1,21 @@
+{
+  "name": "PinPal Bowling",
+  "packageName": "local.c3d.pinpal",
+  "version": "1.0.0",
+  "api": 70,
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Boliche 3D em dez rodadas. À esquerda da tela, desloque a bola; à direita, gire a mira. Segure o botão amarelo para encher a força e solte para lançar. Dois dedos no centro saem do jogo.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "main": "main.clrn",
+  "changelog": "1.0.0 - Port do PinPal Bowling (MIT, Dechode) para a Guition S31: menu de toque em português com ilustração, placar e medidor de força em português, layout 1024x600 e correção do lançamento curto."
+}
