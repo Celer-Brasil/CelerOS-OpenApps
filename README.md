@@ -2,7 +2,7 @@
 
 **English** · [Português](README.pt-BR.md)
 
-Explore [36 Store packages](apps) and two 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
+Explore [42 Store packages](apps) and two 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Six of them are Godot games compiled to native APP1 (`main.clrn`): Maré Alta, Pong, Snake Godot, Campo Minado Godot, Archipel and PinPal Bowling. Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
 
 | [Venturi](projects/Venturi) | [Salmoura](https://github.com/Celer-Brasil/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |

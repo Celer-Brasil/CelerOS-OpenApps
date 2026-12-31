@@ -2,7 +2,7 @@
 
 [English](README.md) · **Português**
 
-Explore [36 pacotes da Loja](apps) e dois projetos 3D do [CelerOS](https://github.com/Celer-Brasil/CelerOS). O [Cronômetro](apps/Cronometro) é um exemplo curto em ES5. O [Celer Remote](apps/Celer%20Remote) controla robôs e o [Croqui CAD](apps/Croqui) permite desenhar plantas e exportar arquivos DXF.
+Explore [42 pacotes da Loja](apps) e dois projetos 3D do [CelerOS](https://github.com/Celer-Brasil/CelerOS). Seis são jogos Godot compilados em APP1 nativo (`main.clrn`): Maré Alta, Pong, Snake Godot, Campo Minado Godot, Archipel e PinPal Bowling. O [Cronômetro](apps/Cronometro) é um exemplo curto em ES5. O [Celer Remote](apps/Celer%20Remote) controla robôs e o [Croqui CAD](apps/Croqui) permite desenhar plantas e exportar arquivos DXF.
 
 | [Venturi](projects/Venturi) | [Salmoura](https://github.com/Celer-Brasil/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |
