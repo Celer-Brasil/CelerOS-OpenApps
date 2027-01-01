@@ -1,0 +1,21 @@
+{
+  "name": "Pong",
+  "packageName": "local.c3d.pong",
+  "version": "1.1.0",
+  "api": 70,
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "O clássico Pong: primeiro a fazer 7 pontos vence. Arraste o dedo no seu lado da tela para mover a raquete; no teclado, W e S ou as setas. Jogue contra a CPU ou em dois no mesmo aparelho. Toque em Pausa ou pressione P para pausar.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "main": "main.clrn",
+  "changelog": "1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port da demonstração oficial Pong with GDScript do Godot: campo de 1024 x 600, placar até 7, CPU com velocidade limitada, dois jogadores no mesmo aparelho, pausa e telas de vitória. Feito no Godot 4.8 para a tela da Guition S31."
+}

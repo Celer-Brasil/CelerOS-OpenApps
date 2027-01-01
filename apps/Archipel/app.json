@@ -1,0 +1,21 @@
+{
+  "name": "Archipel",
+  "packageName": "local.c3d.archipel",
+  "version": "1.0.0",
+  "api": 70,
+  "type": "Game",
+  "category": "Aventura",
+  "author": "CelerOS",
+  "description": "Plataforma 3D nas ilhas: recolha as 73 moedas e fuja dos robôs, ou derrube-os com a mira. Na versão C++ do cartão, o joystick fica à esquerda e os botões à direita avançam e saltam; dois dedos saem.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "main": "main.clrn",
+  "changelog": "1.0.0 - Port da demo oficial Platformer 3D do Godot para a Guition S31: 73 moedas, quatro robôs, joystick e botões de toque em português, tela de 1024 x 600 e perfil APP1 compacto com recursos no microSD."
+}

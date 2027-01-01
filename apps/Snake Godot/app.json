@@ -1,0 +1,21 @@
+{
+  "name": "Snake Godot",
+  "packageName": "local.c3d.snake",
+  "version": "1.1.0",
+  "api": 70,
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Guie a cobra até as maçãs: cada uma vale 5 pontos, faz o corpo crescer e, a cada 25 pontos, o jogo acelera. As bordas do tabuleiro dão a volta; morder o próprio corpo acaba com a partida. Toque nas setas da coluna da direita para virar (um vira por toque) e no botão de pausa. No teclado, as setas ou A e D viram e P pausa.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "main": "main.clrn",
+  "changelog": "1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do snake.gd de MCMLXXXV (CC0) para a S31: tabuleiro 25 x 14 com volta nas bordas, setas de toque com um vira por toque, pausa, recorde salvo no aparelho e telas de título e fim. Feito no Godot 4.8 para a tela de 1024 x 600."
+}
