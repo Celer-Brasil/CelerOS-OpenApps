@@ -1,8 +1,9 @@
 {
   "name": "Pong",
   "packageName": "local.c3d.pong",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": 70,
+  "main": "main.clrn",
   "type": "Game",
   "category": "Arcade",
   "author": "CelerOS",
@@ -16,6 +17,5 @@
   ],
   "permissions": [],
   "topbar": false,
-  "main": "main.clrn",
-  "changelog": "1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port da demonstração oficial Pong with GDScript do Godot: campo de 1024 x 600, placar até 7, CPU com velocidade limitada, dois jogadores no mesmo aparelho, pausa e telas de vitória. Feito no Godot 4.8 para a tela da Guition S31."
+  "changelog": "1.2.0 - Interface reformada: menu com painel e tema nas cores das raquetes (ciano e magenta), botões com estados de toque, placar maior e botão de pausa II no topo; mesma jogabilidade. 1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port da demonstração oficial Pong with GDScript do Godot: campo de 1024 x 600, placar até 7, CPU com velocidade limitada, dois jogadores no mesmo aparelho, pausa e telas de vitória. Feito no Godot 4.8 para a tela da Guition S31."
 }

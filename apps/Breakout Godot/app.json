@@ -1,0 +1,21 @@
+{
+  "name": "Breakout Godot",
+  "packageName": "local.c3d.breakout",
+  "version": "1.0.0",
+  "api": 70,
+  "main": "main.clrn",
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Arraste a raquete e quebre os tijolos: 8 colunas por 5 fileiras, de 50 pontos na de cima a 10 na de baixo. Limpo o campo, vem o próximo nível com a bola mais rápida. São três vidas, uma extra a cada 500 pontos, e o recorde fica salvo no aparelho. Arraste na metade de baixo da tela para mover e solte para lançar; no teclado, setas ou A e D movem, espaço lança e P pausa.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "changelog": "1.0.0 - Port do Breakout do CelerOS (CelerOS-OpenApps) para a Guition S31 no perfil APP1: GDScript e árvore compilados pelo GDNC, sem Duktape. Campo de 8 x 5 tijolos, colisão própria com subpassos, três vidas, vida extra a cada 500 pontos, recorde salvo e telas de menu, pausa e fim. Feito no Godot 4.8 para a tela de 1024 x 600."
+}

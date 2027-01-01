@@ -1,0 +1,21 @@
+{
+  "name": "2048 Godot",
+  "packageName": "local.c3d.2048",
+  "version": "1.0.0",
+  "api": 70,
+  "main": "main.clrn",
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Deslize as peças para um dos quatro lados: as iguais se juntam e dobram de valor. Chegue à peça 2048. Deslize o dedo em qualquer lugar do tabuleiro (no teclado, as setas). Desfazer volta a última jogada e o recorde fica salvo no aparelho. P ou Esc pausa.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "changelog": "1.0.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do 2048 do CelerOS para a tela de 1024 x 600 da S31: grade 4 x 4, deslize por toque ou setas, fusões, desfazer, recorde salvo no aparelho, pausa e telas de vitória e fim. Feito no Godot 4.8."
+}

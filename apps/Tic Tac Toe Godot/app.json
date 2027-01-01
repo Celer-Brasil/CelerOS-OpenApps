@@ -1,0 +1,21 @@
+{
+  "name": "Tic Tac Toe Godot",
+  "packageName": "local.c3d.tictactoe",
+  "version": "1.0.0",
+  "api": 70,
+  "main": "main.clrn",
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Jogo da velha: alinhe três X ou O em linha, coluna ou diagonal. Jogue sozinho contra o bot em três níveis (no Impossível ele nunca perde) ou em dois no mesmo aparelho. Toque numa casa vazia; o placar fica salvo e a linha da vitória é riscada.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "changelog": "1.0.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do Tic Tac Toe (ES5) do CelerOS: tabuleiro 3 x 3 de 1024 x 600, 1 jogador com bot Fácil, Médio ou Impossível (minimax com poda) ou 2 jogadores no mesmo aparelho, placar de vitórias, derrotas e empates salvo no aparelho, linha de vitória riscada, partículas no fim, pausa e teclado numérico ou setas com Enter. Feito no Godot 4.8 para a tela da Guition S31."
+}

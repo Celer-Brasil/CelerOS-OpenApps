@@ -2,7 +2,7 @@
 
 **English** · [Português](README.pt-BR.md)
 
-Explore [42 Store packages](apps) and two 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Six of them are Godot games compiled to native APP1 (`main.clrn`): Maré Alta, Pong, Snake Godot, Campo Minado Godot, Archipel and PinPal Bowling. Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
+Explore [46 Store packages](apps) and two 3D projects for [CelerOS](https://github.com/Celer-Brasil/CelerOS). Ten of them are Godot games compiled to native APP1 (`main.clrn`): Maré Alta, Pong, Snake Godot, Campo Minado Godot, Archipel, PinPal Bowling, 2048 Godot, Breakout Godot, Tic Tac Toe Godot and Neon Surfer. The last four are Godot ports of the ES5 games 2048, Breakout, Tic Tac Toe and 2D Runner, which remain in this folder for boards without the native profile. Start with [Cronometro](apps/Cronometro) for a small ES5 app, [Celer Remote](apps/Celer%20Remote) for robot controls or [Croqui CAD](apps/Croqui) for floor plans and DXF export.
 
 | [Venturi](projects/Venturi) | [Salmoura](https://github.com/Celer-Brasil/Salmoura) | [Visor 3D](projects/Visor3D) |
 | --- | --- | --- |

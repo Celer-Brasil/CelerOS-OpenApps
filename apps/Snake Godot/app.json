@@ -1,8 +1,9 @@
 {
   "name": "Snake Godot",
   "packageName": "local.c3d.snake",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": 70,
+  "main": "main.clrn",
   "type": "Game",
   "category": "Arcade",
   "author": "CelerOS",
@@ -16,6 +17,5 @@
   ],
   "permissions": [],
   "topbar": false,
-  "main": "main.clrn",
-  "changelog": "1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do snake.gd de MCMLXXXV (CC0) para a S31: tabuleiro 25 x 14 com volta nas bordas, setas de toque com um vira por toque, pausa, recorde salvo no aparelho e telas de título e fim. Feito no Godot 4.8 para a tela de 1024 x 600."
+  "changelog": "1.2.0 - Interface reformada: título Snake sem sufixo, recorde e botão Jogar dentro de um card ao lado da quadra, legendas e painel de resultado alinhados; mesma jogabilidade. 1.1.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do snake.gd de MCMLXXXV (CC0) para a S31: tabuleiro 25 x 14 com volta nas bordas, setas de toque com um vira por toque, pausa, recorde salvo no aparelho e telas de título e fim. Feito no Godot 4.8 para a tela de 1024 x 600."
 }

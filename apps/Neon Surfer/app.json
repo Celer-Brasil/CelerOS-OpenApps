@@ -1,0 +1,21 @@
+{
+  "name": "Neon Surfer",
+  "packageName": "local.c3d.neonsurfer",
+  "version": "1.0.0",
+  "api": 70,
+  "main": "main.clrn",
+  "type": "Game",
+  "category": "Arcade",
+  "author": "CelerOS",
+  "description": "Corrida infinita neon do 2D Runner em 3 faixas: deslize o dedo na pista para trocar de faixa, toque nos drones para derrubá-los e desvie dos trens. Pegue moedas e os power-ups escudo, ímã e pontos x2. A velocidade aumenta com o tempo e o recorde fica salvo no aparelho.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "psram",
+    "native"
+  ],
+  "permissions": [],
+  "topbar": false,
+  "changelog": "1.0.0 - Versão nativa APP1: GDScript e árvore compilados pelo GDNC, sem Duktape (Port do 2D Runner, o Neon Surfer do CelerOS-OpenApps, para a tela de 1024 x 600 da Guition S31: corrida infinita em 3 faixas com controle por deslize, ataque por toque nos drones, trens, moedas, power-ups escudo, ímã e x2 com chip de tempo, pausa e recorde salvo. Feito no Godot 4.8."
+}
