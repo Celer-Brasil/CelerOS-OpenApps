@@ -19,6 +19,9 @@ gira os vértices da nave antes da projeção em perspectiva. O desenho usa
 cores por face, neblina por profundidade e ordem do pintor, sem texturas nem
 z-buffer. A ordem é específica para essa rota. Não há colisão com os penhascos.
 
+O [ensaio VenturiLP](bench/README.md) usa um pacote APP1 separado para medir
+mais de 20 mil faces com simulação de aves no núcleo LP da Guition S31.
+
 ## Instalação de bancada
 
 O app ES5 em `projects/Venturi/app` funciona no firmware padrão.

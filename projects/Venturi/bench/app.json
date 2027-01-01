@@ -1,0 +1,15 @@
+{
+  "name": "VenturiLP",
+  "packageName": "local.c3d.venturilp",
+  "version": "0.1.0",
+  "api": 70,
+  "type": "Game",
+  "category": "Games",
+  "author": "C3D",
+  "description": "Venturi 20k. Voo automatico de bancada, com saida automatica.",
+  "boards": ["guition-s31"],
+  "requires": ["psram", "native"],
+  "permissions": [],
+  "topbar": false,
+  "main": "main.clrn"
+}

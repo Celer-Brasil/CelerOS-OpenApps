@@ -114,14 +114,24 @@ struct World {
         }
         buildDisc(sun,int(h*0.117f),false);
         buildDisc(jet,int(w*0.70f/62)+2,true);
+        buildRiver(river,w,h);
+        for (auto& m : cloud) m.prepare();
+        jet.prepare();
+        sun.prepare();
+        river.prepare();
+        surfaceHeight = h;
+    }
+    template<int waves, int channels>
+    void buildRiver(Surface<waves,channels>& river, int w, int h,
+                    float spread = 0.42f, float reach = 0.038f) {
         // O mesmo shader do z-buffer, amostrado por painel no plano da agua.
         const Vec ray = sunRay();
         // Reflexos no rio. O leque se abre em direcao a camera e as
         // faixas ficam mais largas e espacadas perto da nave.
         for (int j = 0; j <= waves; ++j) {
             const float t = j/float(waves);
-            river.edge[j] = int(h*0.069f) + j + int(t*t*h*0.038f);
-            const float span = w*(0.22f + t*0.42f);
+            river.edge[j] = int(h*0.069f) + j + int(t*t*h*reach);
+            const float span = w*(0.22f + t*spread);
             for (int i = 0; i <= channels; ++i) {
                 const int seed = (i*137+j*53+i*j*31)&255;
                 const float jitter = i && i<channels ? (seed-128)*0.0025f : 0;
@@ -143,11 +153,6 @@ struct World {
                 c.b = mix(base,foam[max(0,intensity-17)],edge,6);
             }
         }
-        for (auto& m : cloud) m.prepare();
-        jet.prepare();
-        sun.prepare();
-        river.prepare();
-        surfaceHeight = h;
     }
     // A luz do sol esfria no topo. O bocal tem aro metalico e nucleo branco.
     template<int Rows, int Cells>
@@ -246,7 +251,8 @@ struct Scene : Camera {
     // A distancia chega em Q4. O deslocamento inteiro preserva a fase
     // periodica mesmo em voos de varias horas.
     uint32_t flow() const { return uint32_t(distance*16.f)<<8; }
-    void background(Geometry& r) const {
+    template<class River, class Sun, class Clouds>
+    void background(Geometry& r, const River& river, const Sun& disc, const Clouds& sky) const {
         static constexpr uint16_t colors[] = {
             0x18ed,0x2992,0x3a75,0x6af6,0x9b77,0xc3f6,0xec73,0xfd50,0xfe6e
         };
@@ -258,7 +264,7 @@ struct Scene : Camera {
         int sy = horizon - int(h * 0.16f), radius = int(h * 0.117f);
         r.disc(sun,sy,radius*5/4,0xdbf1);
         r.disc(sun,sy,radius*9/8,0xfd50);
-        world.sun.draw(r,sun,sy);
+        disc.draw(r,sun,sy);
         for (int i = 0; i < World::depths - int(ppa); ++i) {
             const int a = horizon + (h-horizon)*i/World::depths;
             const int b = horizon + (h-horizon)*(i+1)/World::depths;
@@ -268,9 +274,9 @@ struct Scene : Camera {
             int v = sy + i * radius / 5;
             r.rect(sun - radius, v, 2 * radius, i, colors[v * 9 / horizon]);
         }
-        world.river.draw(r,w/2-int(cameraX*0.5f),horizon);
+        river.draw(r,w/2-int(cameraX*0.5f),horizon);
         sunlight(r,sun);
-        clouds(r);
+        clouds(r,sky);
         for (int i = 0; i < 3; ++i) balloon(r,i);
         // Duas cadeias de montanhas com paralaxe propria.
         for (int layer = 0; layer < 2; ++layer) {
@@ -351,10 +357,11 @@ struct Scene : Camera {
         r.rect(x0,y0,x1-x0,max(1,int(2*size)),0xfe48);
         r.tri({x0,top},{x1,top},pt(cx,top+5*size),0xff92);
     }
-    void clouds(Geometry& r) const {
+    template<class Clouds>
+    void clouds(Geometry& r, const Clouds& sky) const {
         for (int i = 0; i < 7; ++i) {
             const int k = i%4;
-            const auto& m = world.cloud[k];
+            const auto& m = sky[k];
             const int cx = int(w*(0.07f + 0.145f*i) - cameraX*(0.18f + 0.07f*k));
             const int cy = int(h*(0.062f + 0.048f*((i*3)%4)));
             m.draw(r,cx,cy);
@@ -669,7 +676,7 @@ struct Scene : Camera {
             ship(r);
             crossings(r,36,128);
         } else {
-            background(r);
+            background(r,world.river,world.sun,world.cloud);
             birds(r);
             valley(r,depth,middle);
         }
